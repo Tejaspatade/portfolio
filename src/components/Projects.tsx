@@ -200,7 +200,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="min-h-screen flex items-center py-12 bg-slate-100/50 dark:bg-slate-800/30"
+      className="min-h-screen flex items-center py-12 bg-white dark:bg-black"
     >
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div

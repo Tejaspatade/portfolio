@@ -23,7 +23,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="min-h-screen flex items-center py-12 relative bg-slate-100/50 dark:bg-slate-800/30"
+      className="min-h-screen flex items-center py-12 relative bg-neutral-50 dark:bg-neutral-950"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -39,7 +39,7 @@ export default function About() {
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-4">
             Who I Am
           </h2>
-          <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
             I'm a developer with a deep passion for building digital products
             that make a difference. With experience across the full stack, I
             bring ideas from concept to production.
@@ -54,7 +54,7 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="bg-white dark:bg-slate-800 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md border border-slate-200 dark:border-slate-700 hover:border-primary-200 dark:hover:border-primary-800 transition-all duration-300 group"
+              className="bg-white dark:bg-neutral-900 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md border border-neutral-200 dark:border-neutral-800 hover:border-primary-300 dark:hover:border-primary-800 transition-all duration-300 group"
             >
               <div className="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
                 <item.icon className="w-6 h-6 text-primary-600 dark:text-primary-400" />
@@ -62,7 +62,7 @@ export default function About() {
               <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
                 {item.title}
               </h3>
-              <p className="text-slate-600 dark:text-slate-400">
+              <p className="text-neutral-600 dark:text-neutral-400">
                 {item.description}
               </p>
             </motion.div>

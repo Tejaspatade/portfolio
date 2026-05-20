@@ -84,7 +84,7 @@ export default function Skills() {
                           duration: 0.3,
                           delay: (catIndex * 0.1 + index * 0.05),
                         }}
-                        className="group flex items-center gap-2 px-3 py-2 md:px-5 md:py-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300"
+                        className="group flex items-center gap-2 px-3 py-2 md:px-5 md:py-3 bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-sm hover:shadow-md hover:border-primary-400 dark:hover:border-primary-700 transition-all duration-300"
                       >
                         {Icon && (
                           <Icon className="w-5 h-5 text-primary-500 group-hover:scale-110 transition-transform duration-300" />

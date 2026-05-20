@@ -151,7 +151,7 @@ export default function Experience() {
         </motion.div>
 
         <div className="relative">
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-700 -translate-x-1/2" />
+          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-neutral-200 dark:bg-neutral-800 -translate-x-1/2" />
 
           <div className="space-y-8 md:space-y-12">
             {experiences.map((exp, index) => (
@@ -167,9 +167,9 @@ export default function Experience() {
                 onClick={() => navigate(`/experience/${exp.id}`)}
               >
                 <div className="hidden md:flex flex-1" />
-                <div className="absolute left-0 md:left-1/2 w-5 h-5 -translate-x-1/2 bg-primary-500 rounded-full border-4 border-white dark:border-slate-900 shadow-sm z-10" />
+                <div className="absolute left-0 md:left-1/2 w-5 h-5 -translate-x-1/2 bg-primary-500 rounded-full border-4 border-white dark:border-black shadow-sm z-10" />
                 <div className="flex-1 pl-8 md:pl-0 w-full">
-                  <div className="bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-lg hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 group/card">
+                  <div className="bg-white dark:bg-neutral-900 rounded-2xl p-5 md:p-6 shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-lg hover:border-primary-400 dark:hover:border-primary-700 transition-all duration-300 group/card">
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-2">
                         <HiBriefcase className="w-4 h-4 text-primary-500" />
@@ -190,7 +190,7 @@ export default function Experience() {
                     </p>
                     <div className="flex flex-wrap gap-1.5 mt-3">
                       {exp.tech.slice(0, 4).map((t) => (
-                        <span key={t} className="px-2 py-0.5 text-xs font-medium bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-md">
+                        <span key={t} className="px-2 py-0.5 text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 rounded-md">
                           {t}
                         </span>
                       ))}
