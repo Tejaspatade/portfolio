@@ -43,14 +43,14 @@ const categories = [...new Set(skills.map((s) => s.category))]
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24">
+    <section id="skills" className="min-h-screen flex items-center py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-16"
         >
           <span className="inline-block px-4 py-1.5 mb-4 text-sm font-medium text-primary-700 dark:text-primary-300 bg-primary-100 dark:bg-primary-900/50 rounded-full">
             Skills & Tools
@@ -84,7 +84,7 @@ export default function Skills() {
                           duration: 0.3,
                           delay: (catIndex * 0.1 + index * 0.05),
                         }}
-                        className="group flex items-center gap-2.5 px-5 py-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300"
+                        className="group flex items-center gap-2 px-3 py-2 md:px-5 md:py-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300"
                       >
                         {Icon && (
                           <Icon className="w-5 h-5 text-primary-500 group-hover:scale-110 transition-transform duration-300" />

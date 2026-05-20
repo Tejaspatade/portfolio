@@ -1,4 +1,4 @@
 export type { SectionId, NavLink } from './section'
-export type { Project } from './project'
+export type { Project, ProjectSize } from './project'
 export type { Skill } from './skill'
-export type { Experience } from './experience'
+export type { Experience, ExperienceProject, ExperienceTeam, ExperienceClient } from './experience'

@@ -23,7 +23,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-24 relative bg-slate-100/50 dark:bg-slate-800/30"
+      className="min-h-screen flex items-center py-12 relative bg-slate-100/50 dark:bg-slate-800/30"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -31,7 +31,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-16"
         >
           <span className="inline-block px-4 py-1.5 mb-4 text-sm font-medium text-primary-700 dark:text-primary-300 bg-primary-100 dark:bg-primary-900/50 rounded-full">
             About Me
@@ -54,7 +54,7 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-sm hover:shadow-md border border-slate-200 dark:border-slate-700 hover:border-primary-200 dark:hover:border-primary-800 transition-all duration-300 group"
+              className="bg-white dark:bg-slate-800 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md border border-slate-200 dark:border-slate-700 hover:border-primary-200 dark:hover:border-primary-800 transition-all duration-300 group"
             >
               <div className="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
                 <item.icon className="w-6 h-6 text-primary-600 dark:text-primary-400" />

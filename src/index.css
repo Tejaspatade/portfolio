@@ -8,6 +8,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ── Scroll Snap Container ── */
+main {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 4rem;
+}
+
+/* each section snaps to start */
+section[id] {
+  scroll-snap-align: start;
+}
+
 body {
   @apply bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300;
 }
