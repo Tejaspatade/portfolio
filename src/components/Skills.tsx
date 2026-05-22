@@ -44,7 +44,7 @@ const categories = [...new Set(skills.map((s) => s.category))]
 export default function Skills() {
   return (
     <section id="skills" className="min-h-screen flex items-center py-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}

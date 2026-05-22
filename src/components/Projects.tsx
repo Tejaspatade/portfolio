@@ -202,7 +202,7 @@ export default function Projects() {
       id="projects"
       className="min-h-screen flex items-center py-12 bg-white dark:bg-black"
     >
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
