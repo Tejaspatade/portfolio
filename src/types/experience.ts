@@ -16,6 +16,7 @@ export interface ExperienceClient {
   industry: string
 }
 
+/** A role. Drives both the timeline card and its /experience/:id detail page. */
 export interface Experience {
   id: string
   company: string
@@ -23,11 +24,27 @@ export interface Experience {
   period: string
   description: string
   location?: string
+  /** Optional: drop a file at public/logos/<id>.svg and it renders automatically. */
   logo?: string
   website?: string
-  projects: ExperienceProject[]
-  teams: ExperienceTeam[]
-  clients: ExperienceClient[]
+  projects?: ExperienceProject[]
+  teams?: ExperienceTeam[]
+  clients?: ExperienceClient[]
   achievements: string[]
   tech: string[]
+}
+
+/**
+ * Education is deliberately a separate type from Experience: it renders as a
+ * compact card rather than a full timeline entry with a detail page, so a
+ * degree never carries the same visual weight as a role.
+ */
+export interface Education {
+  id: string
+  school: string
+  degree: string
+  period: string
+  location?: string
+  summary: string
+  focus: string[]
 }

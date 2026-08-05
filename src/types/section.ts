@@ -1,4 +1,10 @@
-export type SectionId = 'home' | 'about' | 'skills' | 'projects' | 'experience' | 'contact'
+export type SectionId =
+  | 'home'
+  | 'experience'
+  | 'projects'
+  | 'skills'
+  | 'about'
+  | 'contact'
 
 export interface NavLink {
   label: string

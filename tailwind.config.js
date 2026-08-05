@@ -5,26 +5,38 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Single accent for the whole site. Amber/gold reads warm and editorial
+        // and stays legible on both surfaces: use 700 for text on light,
+        // 300/400 for text on dark. 500 is the mark/fill tone.
         primary: {
-          50: '#faf5ff',
-          100: '#f3e8ff',
-          200: '#e9d5ff',
-          300: '#d8b4fe',
-          400: '#c084fc',
-          500: '#a855f7',
-          600: '#9333ea',
-          700: '#7e22ce',
-          800: '#6b21a8',
-          900: '#581c87',
-          950: '#3b0764',
+          50: '#fff9ed',
+          100: '#fff0d1',
+          200: '#ffdf9f',
+          300: '#ffc966',
+          400: '#ffb23d',
+          500: '#f5991b',
+          600: '#d97b0c',
+          700: '#b35c0a',
+          800: '#8f470e',
+          900: '#763b10',
+          950: '#431c04',
         },
       },
       fontFamily: {
-        sans: ['Comic Relief', 'system-ui', '-apple-system', 'sans-serif'],
+        // Display for headings, Inter for prose, mono for every piece of
+        // metadata (dates, counts, labels, tech tags).
+        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
-      animation: {
-        'fade-in': 'fadeIn 0.6s ease-out forwards',
-        'slide-up': 'slideUp 0.6s ease-out forwards',
+      letterSpacing: {
+        label: '0.18em',
+      },
+      maxWidth: {
+        page: '72rem',
+      },
+      transitionTimingFunction: {
+        smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       keyframes: {
         fadeIn: {
@@ -32,9 +44,13 @@ export default {
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(30px)' },
+          '0%': { opacity: '0', transform: 'translateY(24px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'slide-up': 'slideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards',
       },
     },
   },

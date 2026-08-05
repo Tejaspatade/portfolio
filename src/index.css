@@ -1,46 +1,215 @@
-@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+/* ─────────────────────────────────────────────────────────────
+   Base
+   Fonts are loaded from index.html (preconnect + <link>) so they
+   are not render-blocking behind a CSS @import.
+   ───────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset for the fixed navbar when jumping to a section. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+    @apply transition-colors duration-300;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Display type is set tight; prose stays comfortable. */
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-primary-300/50 text-zinc-900;
+  }
+
+  .dark ::selection {
+    @apply bg-primary-500/40 text-white;
+  }
+
+  /* One visible focus treatment for the whole site. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white dark:ring-offset-zinc-950;
+    border-radius: 0.5rem;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full border-[3px] border-solid border-transparent bg-zinc-300 bg-clip-content dark:bg-zinc-700;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-400 dark:bg-zinc-600;
+  }
 }
 
-/* ── Scroll Snap Container ── */
-main {
-  height: 100vh;
-  overflow-y: scroll;
-  scroll-snap-type: y mandatory;
-  scroll-padding-top: 4rem;
+/* ─────────────────────────────────────────────────────────────
+   Components — the repeated building blocks of the design system
+   ───────────────────────────────────────────────────────────── */
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-6 sm:px-8;
+  }
+
+  /* Small uppercase monospace metadata: section indices, dates, counts. */
+  .mono-label {
+    @apply font-mono text-[11px] uppercase tracking-label text-zinc-500 dark:text-zinc-400;
+  }
+
+  .surface {
+    @apply border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900;
+  }
+
+  /* Raised surface for cards that sit on a tinted band. */
+  .surface-muted {
+    @apply border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold;
+    @apply transition-all duration-300 ease-smooth;
+  }
+
+  .btn-primary {
+    @apply btn bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200;
+  }
+
+  .btn-outline {
+    @apply btn border border-zinc-300 text-zinc-700 dark:border-zinc-700 dark:text-zinc-200;
+    @apply hover:border-zinc-900 hover:text-zinc-900 dark:hover:border-zinc-100 dark:hover:text-white;
+  }
+
+  .btn-accent {
+    @apply btn bg-primary-500 text-zinc-950 hover:bg-primary-400;
+  }
+
+  /* Tech tag / chip. */
+  .tag {
+    @apply inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1;
+    @apply font-mono text-[11px] text-zinc-600;
+    @apply dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400;
+  }
+
+  .tag-accent {
+    @apply inline-flex items-center rounded-md border border-primary-500/30 bg-primary-500/10 px-2 py-1;
+    @apply font-mono text-[11px] text-primary-700 dark:text-primary-300;
+  }
+
+  /* Inline link with an underline that grows on hover. */
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 transition-colors duration-300;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current;
+    @apply transition-transform duration-300 ease-smooth;
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    @apply origin-left scale-x-100;
+  }
+
+  /* Hairline rule used to separate metadata from content. */
+  .rule {
+    @apply h-px w-full bg-zinc-200 dark:bg-zinc-800;
+  }
 }
 
-/* each section snaps to start */
-section[id] {
-  scroll-snap-align: start;
+/* ─────────────────────────────────────────────────────────────
+   Utilities — background treatments
+   ───────────────────────────────────────────────────────────── */
+
+@layer utilities {
+  /* Fine engineering grid, faded out towards the edges. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, theme(colors.zinc.200) 1px, transparent 1px),
+      linear-gradient(to bottom, theme(colors.zinc.200) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 75%);
+  }
+
+  .dark .bg-grid {
+    background-image:
+      linear-gradient(to right, theme(colors.zinc.800) 1px, transparent 1px),
+      linear-gradient(to bottom, theme(colors.zinc.800) 1px, transparent 1px);
+  }
+
+  /* Soft accent bloom behind the hero. */
+  .bg-bloom {
+    background-image: radial-gradient(
+      ellipse 60% 50% at 15% 0%,
+      theme(colors.primary.500 / 12%),
+      transparent 70%
+    );
+  }
+
+  .dark .bg-bloom {
+    background-image: radial-gradient(
+      ellipse 60% 50% at 15% 0%,
+      theme(colors.primary.500 / 14%),
+      transparent 70%
+    );
+  }
+
+  /* Diagonal hatch used for empty media placeholders. */
+  .bg-hatch {
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgb(255 255 255 / 6%) 0 1px,
+      transparent 1px 10px
+    );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
 }
 
-body {
-  @apply bg-white text-slate-900 dark:bg-black dark:text-slate-100 transition-colors duration-300;
-}
+/* ─────────────────────────────────────────────────────────────
+   Motion preferences
+   Framer Motion is handled per-component via useReducedMotion();
+   this covers CSS animations, smooth scroll and transitions.
+   ───────────────────────────────────────────────────────────── */
 
-::selection {
-  @apply bg-primary-400/30;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-neutral-300 dark:bg-neutral-700 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-neutral-400 dark:bg-neutral-600;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

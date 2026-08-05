@@ -1,8 +1,9 @@
-import { useState, type FormEvent, type ChangeEvent } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { HiMail, HiLocationMarker, HiCheck, HiX } from 'react-icons/hi'
-import { FiGithub, FiLinkedin, FiTwitter, FiSend, FiLoader } from 'react-icons/fi'
+import { useId, useState, type ChangeEvent, type FormEvent } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { FiCheck, FiX, FiSend, FiLoader, FiArrowUpRight, FiMapPin } from 'react-icons/fi'
 import emailjs from '@emailjs/browser'
+import Section from './Section'
+import { site } from '../data/site'
 
 interface FormData {
   name: string
@@ -16,35 +17,58 @@ interface Toast {
   message: string
 }
 
+const EMPTY_FORM: FormData = { name: '', email: '', subject: '', message: '' }
+
+const EMAILJS = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+}
+
+/** With no EmailJS credentials the form would fail silently — fall back to mailto. */
+const isFormConfigured = Boolean(
+  EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey,
+)
+
+const fields = [
+  { name: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
+  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
+] as const
+
 export default function Contact() {
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  })
+  const [formData, setFormData] = useState<FormData>(EMPTY_FORM)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [toast, setToast] = useState<Toast | null>(null)
+  const reduceMotion = useReducedMotion()
+  const fieldId = useId()
 
-  const showToast = (t: Toast) => {
-    setToast(t)
+  // Bots fill every field they find; humans never see this one.
+  const [honeypot, setHoneypot] = useState('')
+
+  const showToast = (next: Toast) => {
+    setToast(next)
     setTimeout(() => setToast(null), 5000)
   }
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }))
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
 
+    if (honeypot) {
+      setFormData(EMPTY_FORM)
+      return
+    }
+
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
-      showToast({ type: 'error', message: 'Please fill in all fields' })
+      showToast({ type: 'error', message: 'Please fill in all fields.' })
       return
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      showToast({ type: 'error', message: 'Please enter a valid email address' })
+      showToast({ type: 'error', message: 'That email address does not look right.' })
       return
     }
 
@@ -52,198 +76,212 @@ export default function Contact() {
 
     try {
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        EMAILJS.serviceId,
+        EMAILJS.templateId,
         {
           from_name: formData.name,
           from_email: formData.email,
           subject: formData.subject,
           message: formData.message,
-          to_email: 'tjspatade@gmail.com',
+          to_email: site.email,
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        EMAILJS.publicKey,
       )
 
-      showToast({ type: 'success', message: "Message sent successfully! I'll get back to you soon." })
-      setFormData({ name: '', email: '', subject: '', message: '' })
+      showToast({ type: 'success', message: "Message sent. I'll get back to you soon." })
+      setFormData(EMPTY_FORM)
     } catch {
-      showToast({ type: 'error', message: 'Failed to send message. Please try again later.' })
+      showToast({
+        type: 'error',
+        message: 'Could not send that. Email me directly instead?',
+      })
     } finally {
       setIsSubmitting(false)
     }
   }
 
+  const inputClass =
+    'w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 transition-colors duration-300 placeholder:text-zinc-400 hover:border-zinc-300 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-600'
+
+  const labelClass = 'mono-label mb-2 block'
+
   return (
-    <section
+    <Section
       id="contact"
-      className="relative min-h-screen flex items-center py-12 bg-neutral-50 dark:bg-neutral-950 overflow-hidden"
+      index="05"
+      label="Contact"
+      title="Let's talk"
+      intro="Open to conversations about engineering roles, applied-AI work, or anything you're building that needs another pair of hands."
     >
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
+      {/* Toast lives in a live region so it is announced, not just seen */}
+      <div
+        className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center px-4"
+        role="status"
+        aria-live="polite"
+      >
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: -16, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -16, scale: 0.97 }}
+              transition={{ duration: 0.25 }}
+              className={`pointer-events-auto flex items-center gap-3 rounded-full border px-5 py-3 shadow-lg backdrop-blur-md ${
+                toast.type === 'success'
+                  ? 'border-primary-500/40 bg-primary-50/95 text-primary-900 dark:bg-primary-950/90 dark:text-primary-100'
+                  : 'border-red-300 bg-red-50/95 text-red-900 dark:border-red-800 dark:bg-red-950/90 dark:text-red-100'
+              }`}
+            >
+              {toast.type === 'success' ? (
+                <FiCheck className="h-4 w-4 shrink-0" />
+              ) : (
+                <FiX className="h-4 w-4 shrink-0" />
+              )}
+              <span className="text-sm font-medium">{toast.message}</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className={`fixed top-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl shadow-lg backdrop-blur-sm ${
-              toast.type === 'success'
-                ? 'bg-green-50/95 dark:bg-green-900/90 text-green-800 dark:text-green-200 border border-green-200 dark:border-green-700'
-                : 'bg-red-50/95 dark:bg-red-900/90 text-red-800 dark:text-red-200 border border-red-200 dark:border-red-700'
-            }`}
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        {/* ── Direct routes ── */}
+        <div>
+          <p className="mono-label">Email</p>
+          <a
+            href={`mailto:${site.email}`}
+            className="link-underline mt-3 block break-words font-display text-2xl font-semibold tracking-tight md:text-3xl"
           >
-            {toast.type === 'success' ? (
-              <HiCheck className="w-5 h-5" />
-            ) : (
-              <HiX className="w-5 h-5" />
-            )}
-            <span className="text-sm font-medium">{toast.message}</span>
-            <button
-              onClick={() => setToast(null)}
-              className="ml-2 p-0.5 rounded-full opacity-60 hover:opacity-100 transition-opacity"
-            >
-              <HiX className="w-4 h-4" />
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {site.email}
+          </a>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10 md:mb-16"
-        >
-          <span className="inline-block px-4 py-1.5 mb-4 text-sm font-medium text-primary-700 dark:text-primary-300 bg-primary-100 dark:bg-primary-900/50 rounded-full">
-            Contact
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-4">
-            Get In Touch
-          </h2>
-          <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            Have a project in mind or just want to say hi? I'd love to hear from
-            you.
+          <p className="mono-label mt-10 flex items-center gap-2">
+            <FiMapPin className="h-3 w-3" />
+            {site.location}
           </p>
-        </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center flex-shrink-0">
-                <HiMail className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-slate-900 dark:text-white">Email</h3>
-                <p className="text-slate-500 dark:text-slate-400 text-sm">
-                  tjspatade@gmail.com
-                </p>
-              </div>
-            </div>
+          <div className="rule my-10" />
 
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center flex-shrink-0">
-                <HiLocationMarker className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-slate-900 dark:text-white">Location</h3>
-                <p className="text-slate-500 dark:text-slate-400 text-sm">
-                  Hyderabad, India
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-3 pt-4">
-              {[
-                { icon: FiGithub, href: 'https://github.com/Tejaspatade' },
-                { icon: FiLinkedin, href: 'https://www.linkedin.com/in/tejpatade' },
-                { icon: FiTwitter, href: 'https://x.com/tejaspatade1' },
-              ].map(({ icon: Icon, href }) => (
+          <p className="mono-label">Elsewhere</p>
+          <ul className="mt-4 space-y-1">
+            {site.socials.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
                 <a
-                  key={href}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-lg bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center text-neutral-600 dark:text-neutral-300 hover:bg-primary-100 dark:hover:bg-primary-900/50 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-300"
+                  className="group flex items-center justify-between border-b border-zinc-200 py-3.5 transition-colors duration-300 hover:border-primary-500 dark:border-zinc-800"
                 >
-                  <Icon size={18} />
+                  <span className="flex items-center gap-3 text-sm font-medium">
+                    <Icon className="h-4 w-4 text-zinc-400 transition-colors duration-300 group-hover:text-primary-500" />
+                    {label}
+                  </span>
+                  <FiArrowUpRight className="h-4 w-4 text-zinc-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-700 dark:group-hover:text-primary-400" />
                 </a>
-              ))}
-            </div>
-          </motion.div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          <motion.form
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-4"
-            onSubmit={handleSubmit}
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="Your Name"
-                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-slate-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all duration-300"
-              />
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="Your Email"
-                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-slate-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all duration-300"
-              />
-            </div>
+        {/* ── Form ── */}
+        <motion.form
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          onSubmit={handleSubmit}
+          className="surface rounded-2xl p-6 md:p-8"
+          noValidate
+        >
+          <div className="grid gap-5 sm:grid-cols-2">
+            {fields.map((field) => (
+              <div key={field.name}>
+                <label htmlFor={`${fieldId}-${field.name}`} className={labelClass}>
+                  {field.label}
+                </label>
+                <input
+                  id={`${fieldId}-${field.name}`}
+                  type={field.type}
+                  name={field.name}
+                  autoComplete={field.autoComplete}
+                  value={formData[field.name]}
+                  onChange={handleChange}
+                  className={inputClass}
+                  required
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-5">
+            <label htmlFor={`${fieldId}-subject`} className={labelClass}>
+              Subject
+            </label>
             <input
+              id={`${fieldId}-subject`}
               type="text"
               name="subject"
               value={formData.subject}
               onChange={handleChange}
-              placeholder="Subject"
-              className="w-full px-4 py-3 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-slate-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all duration-300"
+              className={inputClass}
+              required
             />
+          </div>
+
+          <div className="mt-5">
+            <label htmlFor={`${fieldId}-message`} className={labelClass}>
+              Message
+            </label>
             <textarea
+              id={`${fieldId}-message`}
               name="message"
+              rows={5}
               value={formData.message}
               onChange={handleChange}
-              rows={4}
-              placeholder="Your Message"
-              className="w-full px-4 py-3 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-slate-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all duration-300 resize-none"
+              className={`${inputClass} resize-none`}
+              required
             />
+          </div>
+
+          {/* Honeypot — hidden from people, irresistible to bots */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor={`${fieldId}-company`}>Company</label>
+            <input
+              id={`${fieldId}-company`}
+              type="text"
+              name="company"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+            />
+          </div>
+
+          {isFormConfigured ? (
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full px-8 py-3.5 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 flex items-center justify-center gap-2"
+              className="btn-primary mt-7 w-full disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
-                  <FiLoader className="w-5 h-5 animate-spin" />
-                  Sending...
+                  <FiLoader className="h-4 w-4 animate-spin" />
+                  Sending
                 </>
               ) : (
                 <>
-                  <FiSend className="w-5 h-5" />
-                  Send Message
+                  <FiSend className="h-4 w-4" />
+                  Send message
                 </>
               )}
             </button>
-          </motion.form>
-        </div>
+          ) : (
+            <a href={`mailto:${site.email}`} className="btn-primary mt-7 w-full">
+              <FiSend className="h-4 w-4" />
+              Email me directly
+            </a>
+          )}
+        </motion.form>
       </div>
-    </section>
+    </Section>
   )
 }
