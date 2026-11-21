@@ -32,7 +32,7 @@ export const site = {
    * update these together so the two never drift apart.
    */
   stats: [
-    { value: 'Since 2023', label: 'Shipping in production' },
+    { value: 'Since 2024', label: 'Shipping in production' },
     { value: '04', label: 'Enterprise clients' },
     { value: '03', label: 'Domains: fintech · HR · construction' },
   ] satisfies Stat[],

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -7,7 +8,9 @@ import Skills from './components/Skills'
 import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import ExperienceDetail from './pages/ExperienceDetail'
+
+// Split out so the home page does not pay for a route most visitors never open.
+const ExperienceDetail = lazy(() => import('./pages/ExperienceDetail'))
 
 /**
  * Section order leads with proof: role and clients first, then work samples,
@@ -36,7 +39,14 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/experience/:id" element={<ExperienceDetail />} />
+      <Route
+        path="/experience/:id"
+        element={
+          <Suspense fallback={null}>
+            <ExperienceDetail />
+          </Suspense>
+        }
+      />
     </Routes>
   )
 }

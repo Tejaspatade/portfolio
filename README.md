@@ -15,24 +15,25 @@
 
 ## Overview
 
-A modern, responsive portfolio website showcasing projects, skills, and professional experience. Features a clean green/teal design with dark mode support and smooth scroll animations.
+A responsive portfolio site covering professional experience, projects and skills. Editorial layout with a single amber accent, dark mode and restrained scroll animations.
 
 ## Features
 
-- **Responsive Design** — works seamlessly across desktop, tablet, and mobile
-- **Dark / Light Mode** — theme toggle with `localStorage` persistence
-- **Smooth Scrolling** — navbar links scroll to each section
-- **Scroll Animations** — Framer Motion `whileInView` entrance effects
-- **Contact Form** — ready to wire up to your preferred backend
-- **TypeScript** — fully typed with organized type definitions
+- **Responsive Design** — works across desktop, tablet and mobile
+- **Dark / Light Mode** — follows the OS preference, toggle persisted to `localStorage`, no flash on load
+- **Scroll-spy Navbar** — highlights the section in view, with a reading-progress bar
+- **Experience Detail Pages** — each role has its own route at `/experience/:id`
+- **Contact Form** — sends via [EmailJS](https://www.emailjs.com); falls back to a `mailto:` link when unconfigured
+- **Drop-in Assets** — add a résumé, portrait, logos or project media to `public/` and they appear automatically
+- **Reduced Motion** — animations respect `prefers-reduced-motion`
 
 ## Sections
 
-- **Hero** — landing intro with call-to-action buttons
-- **About** — value propositions and personal summary
+- **Hero** — intro, headline stats and calls to action
+- **Experience** — role timeline (linking to a detail page per role) and education
+- **Projects** — bento grid of project cards with optional hover video
 - **Skills** — technology stack grouped by category
-- **Projects** — project showcase with tech tags
-- **Experience** — professional timeline
+- **About** — personal summary and portrait
 - **Contact** — form and social links
 
 ## Getting Started
@@ -40,6 +41,9 @@ A modern, responsive portfolio website showcasing projects, skills, and professi
 ```bash
 # Install dependencies
 npm install
+
+# (Optional) enable the contact form — fill in your EmailJS keys
+cp .env.example .env.local
 
 # Start dev server
 npm run dev
@@ -59,16 +63,35 @@ npm run preview
 | TypeScript | ESLint |
 | Tailwind CSS 3 | PostCSS |
 | Framer Motion | Autoprefixer |
+| React Router | |
 | React Icons | |
+| EmailJS | |
 
 ## Project Structure
 
 ```
 src/
-├── components/      # Reusable UI components
-├── context/         # React context providers
+├── components/      # Page sections and shared UI (Section.tsx is the common shell)
+├── context/         # Theme provider
+├── data/            # All site content — edit these to change copy
+├── hooks/           # Scroll-spy and in-view helpers
+├── lib/             # Optional-asset probing (assets.ts)
+├── pages/           # Routed pages (experience detail)
 ├── types/           # TypeScript type definitions
-├── App.tsx          # Root layout
+├── App.tsx          # Routes and section order
 ├── main.tsx         # Entry point
-└── index.css        # Global styles
+└── index.css        # Global styles and utility classes
 ```
+
+## Optional Assets
+
+Nothing below is required — each slot shows a designed placeholder until the file exists.
+
+| File | Used for |
+|------|----------|
+| `public/resume.pdf` | Résumé buttons in navbar and hero |
+| `public/og.png` | Social preview card (1200×630) |
+| `public/profile.jpg` | Portrait in About |
+| `public/projects/<id>.jpg` | Project card poster |
+| `public/projects/<id>.mp4` | Project card hover video |
+| `public/logos/<company-id>.svg` | Company mark on experience cards |

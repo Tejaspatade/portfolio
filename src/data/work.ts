@@ -15,7 +15,7 @@ export const work: Experience[] = [
     id: 'byteridge',
     company: 'Byteridge',
     role: 'Software Engineer, SDE-1',
-    period: '2023 — Present',
+    period: 'Aug 2024 — Present',
     location: 'Hyderabad, India',
     website: 'https://byteridge.com',
     description:

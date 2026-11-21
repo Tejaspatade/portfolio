@@ -95,7 +95,7 @@ export default function About() {
               <span className="font-medium text-zinc-900 dark:text-zinc-100">
                 Byteridge
               </span>
-              , where since 2023 I&apos;ve built production enterprise, fintech and
+              , where since 2024 I&apos;ve built production enterprise, fintech and
               AI-integrated applications — across frontend, backend, desktop and
               applied-AI systems, on engagements for ADP, Axis Bank, BHG Financial
               and Deltek ComputerEase.
