@@ -97,8 +97,9 @@ export default function About() {
               </span>
               , where since 2024 I&apos;ve built production enterprise, fintech and
               AI-integrated applications — across frontend, backend, desktop and
-              applied-AI systems, on engagements for ADP, Axis Bank, BHG Financial
-              and Deltek ComputerEase.
+              applied-AI systems, for clients ranging from a global payroll provider
+              and a major Indian bank to a US lender and a construction software
+              vendor.
             </p>
             <p>
               What keeps the work interesting is the range: a payroll platform under

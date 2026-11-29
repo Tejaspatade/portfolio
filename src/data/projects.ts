@@ -21,22 +21,22 @@ import type { Project } from '../types'
  */
 export const projects: Project[] = [
   {
-    id: 'adp-payroll',
+    id: 'hr-payroll-platform',
     title: 'Enterprise Payroll & HR Platform',
     description:
       'Payroll and HR platform handling large-scale workforce operations under complex business logic and compliance requirements.',
     tech: ['Angular', '.NET', 'C#', 'REST APIs'],
-    context: 'Client work · ADP',
+    context: 'Client work · Global HR & payroll provider',
     size: 'large',
     tone: 'accent',
   },
   {
-    id: 'axis-banking',
+    id: 'banking-app',
     title: 'Fintech Banking Application',
     description:
       'Secure banking operations, financial management and enterprise-grade transaction processing.',
     tech: ['React', 'Java', 'TypeScript', 'REST APIs'],
-    context: 'Client work · Axis Bank',
+    context: 'Client work · Major Indian private bank',
     size: 'tall',
     tone: 'ink',
   },
@@ -51,22 +51,22 @@ export const projects: Project[] = [
     tone: 'ink',
   },
   {
-    id: 'deltek-construction',
+    id: 'construction-erp',
     title: 'Construction Enterprise Software',
     description:
       'Construction accounting and project management platform serving industry-specific workflows.',
     tech: ['React', 'Stencil.js', '.NET', 'TypeScript'],
-    context: 'Client work · Deltek ComputerEase',
+    context: 'Client work · Construction software vendor',
     size: 'small',
     tone: 'warm',
   },
   {
-    id: 'bhg-financial',
+    id: 'financial-services-platform',
     title: 'Financial Services Platform',
     description:
       'Streamlined internal workflows, data processing pipelines and responsive interfaces for a financial services business.',
     tech: ['Angular', 'Python', 'FastAPI'],
-    context: 'Client work · BHG Financial',
+    context: 'Client work · US financial services firm',
     size: 'wide',
     tone: 'ink',
   },

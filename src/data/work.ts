@@ -19,7 +19,7 @@ export const work: Experience[] = [
     location: 'Hyderabad, India',
     website: 'https://byteridge.com',
     description:
-      'Building and maintaining production-scale enterprise, fintech and AI-integrated applications across several technology stacks. My work spans frontend, backend, desktop and applied-AI development — Angular, React, Stencil.js, Java, .NET, C++, Python and FastAPI — on engagements for ADP, Axis Bank, BHG Financial and Deltek ComputerEase.',
+      'Building and maintaining production-scale enterprise, fintech and AI-integrated applications across several technology stacks. My work spans frontend, backend, desktop and applied-AI development — Angular, React, Stencil.js, Java, .NET, C++, Python and FastAPI — on engagements for a global HR and payroll provider, a major Indian private bank, a US financial services firm and a construction software vendor.',
     achievements: [
       'Shipped features into production enterprise and fintech applications across four client engagements and multiple technology stacks.',
       'Built scalable, reusable interface components in Angular, React and Stencil.js, including shared components consumed across teams.',
@@ -43,7 +43,7 @@ export const work: Experience[] = [
       {
         name: 'Enterprise Payroll & HR Platform',
         description:
-          'Production payroll and HR platform for ADP, handling large-scale workforce operations under complex business logic and compliance requirements.',
+          'Production payroll and HR platform for a global HR and payroll provider, handling large-scale workforce operations under complex business logic and compliance requirements.',
         tech: ['Angular', '.NET', 'C#', 'REST APIs'],
         highlights: [
           'Built reusable Angular UI components used across the platform',
@@ -54,7 +54,7 @@ export const work: Experience[] = [
       {
         name: 'Fintech Banking Application',
         description:
-          'Banking application for Axis Bank covering secure account operations, financial management and enterprise transaction processing.',
+          'Banking application for a major Indian private bank covering secure account operations, financial management and enterprise transaction processing.',
         tech: ['React', 'Java', 'TypeScript', 'REST APIs'],
         highlights: [
           'Built performance-sensitive React interfaces',
@@ -65,7 +65,7 @@ export const work: Experience[] = [
       {
         name: 'Financial Services Platform',
         description:
-          'Financial services platform for BHG Financial with streamlined internal workflows, data processing pipelines and responsive interfaces.',
+          'Financial services platform for a US financial services firm with streamlined internal workflows, data processing pipelines and responsive interfaces.',
         tech: ['Angular', 'Python', 'FastAPI'],
         highlights: [
           'Developed frontend features in Angular',
@@ -76,7 +76,7 @@ export const work: Experience[] = [
       {
         name: 'Construction Enterprise Software',
         description:
-          'Construction accounting and project management platform for Deltek ComputerEase, serving industry-specific workflows.',
+          'Construction accounting and project management platform for a construction software vendor, serving industry-specific workflows.',
         tech: ['React', 'Stencil.js', '.NET', 'TypeScript'],
         highlights: [
           'Built framework-agnostic components with Stencil.js',
@@ -101,10 +101,10 @@ export const work: Experience[] = [
       { name: 'AI / GenAI POC Squad', size: 4, role: 'Contributor' },
     ],
     clients: [
-      { name: 'ADP', industry: 'Enterprise HR / Payroll' },
-      { name: 'Axis Bank', industry: 'Fintech / Banking' },
-      { name: 'BHG Financial', industry: 'Financial Services' },
-      { name: 'Deltek ComputerEase', industry: 'Construction Software' },
+      { name: 'Global HR & Payroll Provider', industry: 'HR / Payroll · Enterprise' },
+      { name: 'Major Indian Private Bank', industry: 'Banking · Fintech' },
+      { name: 'US Financial Services Firm', industry: 'Financial Services · Lending' },
+      { name: 'Construction Software Vendor', industry: 'Construction ERP · Desktop & Web' },
     ],
   },
 ]

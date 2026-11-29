@@ -58,12 +58,13 @@ There is no test suite. Before you consider a change done, run `npm run build` a
 - **Motion:** use Framer Motion with `useReducedMotion()`, and set `initial` to `false` when the user prefers reduced motion. The easing used throughout is `[0.22, 1, 0.36, 1]` (Tailwind: `ease-smooth`).
 - **Layout:** sections are left-aligned on purpose. Avoid centred badge/title/subtitle stacks.
 - **Project grid:** the bento layout in `data/projects.ts` is tuned to tile seven cards on a 4-column grid. If you add, remove or reorder projects, recheck the `size` values (the diagram is in that file).
+- **Never name clients.** Client companies, products and internal tool names must not appear anywhere: not in copy, not in ids or file paths, and not in commit messages. Describe them by sector, scale and region instead, for example "Major Indian private bank" or "Global HR & payroll provider". The employer, Byteridge, may be named.
 - **Hero stats** in `site.ts` must agree with the data in `work.ts`, for example the "04 enterprise clients" count. Update them together.
 - **Code style:** no semicolons, single quotes, two-space indentation. Comments explain *why*, not *what*.
 - **TypeScript:** `verbatimModuleSyntax` is on, so use `import type` for type-only imports. Unused locals and parameters fail the build.
 
 ## Known gaps
 
-- None of the optional assets exist yet: no résumé, OG image, portrait, project media or logos.
+- Optional assets still missing: résumé, portrait, project media and logos. (`public/og.png` and `public/favicon.svg` exist.)
 - The achievement bullets in `work.ts` describe responsibilities rather than measurable outcomes. The file has a NOTE about this.
 - The main JS chunk is about 440 kB (140 kB gzipped). Most of that is React and Framer Motion, which every page uses.
