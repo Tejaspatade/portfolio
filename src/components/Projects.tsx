@@ -14,11 +14,11 @@ const sizeStyles: Record<ProjectSize, string> = {
   large: 'md:col-span-2 md:row-span-2',
 }
 
-/** Placeholder treatments, all derived from the one accent + the neutral ramp. */
+/** Placeholder fills; the gradients live in index.css so each theme can retint them. */
 const toneStyles: Record<ProjectTone, string> = {
-  ink: 'from-zinc-700 via-zinc-800 to-zinc-950',
-  accent: 'from-primary-500 via-primary-600 to-primary-800',
-  warm: 'from-zinc-600 via-zinc-800 to-primary-950',
+  ink: 'tone-ink',
+  accent: 'tone-accent',
+  warm: 'tone-warm',
 }
 
 /**
@@ -62,10 +62,10 @@ function ProjectMedia({
   return (
     <div className="absolute inset-0 overflow-hidden">
       {/* Placeholder — always rendered underneath so nothing ever flashes empty */}
-      <div className={`absolute inset-0 bg-gradient-to-br ${toneStyles[project.tone]}`}>
+      <div className={`absolute inset-0 ${toneStyles[project.tone]}`}>
         <div className="absolute inset-0 bg-hatch opacity-60" />
         <span
-          className="absolute bottom-4 right-5 font-display text-[5rem] font-semibold leading-none text-white/[0.07] md:text-[7rem]"
+          className="absolute bottom-4 right-5 font-display text-[5rem] font-extrabold leading-none text-white/[0.12] md:text-[7rem]"
           aria-hidden="true"
         >
           {position}
@@ -100,7 +100,7 @@ function ProjectMedia({
       {/* Play affordance only appears when there is genuinely something to play */}
       {hasVideo && (
         <span
-          className={`absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-opacity duration-300 ${
+          className={`absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-xl border-sticker bg-pop text-pop-on transition-opacity duration-300 ${
             active ? 'opacity-0' : 'opacity-100'
           }`}
           aria-hidden="true"
@@ -110,7 +110,7 @@ function ProjectMedia({
       )}
 
       {/* Scrim for the overlaid text on md+ */}
-      <div className="absolute inset-0 hidden bg-gradient-to-t from-black/90 via-black/40 to-transparent md:block" />
+      <div className="absolute inset-0 hidden bg-gradient-to-t from-black/85 via-black/35 to-transparent md:block" />
     </div>
   )
 }
@@ -144,7 +144,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       transition={{ duration: 0.5, delay: Math.min(index, 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-shadow duration-500 ease-smooth hover:shadow-[0_18px_50px_-20px_rgba(0,0,0,0.28)] dark:border-zinc-800 dark:bg-zinc-900 ${sizeStyles[project.size]}`}
+      className={`card group relative flex flex-col overflow-hidden transition-all duration-300 ease-smooth hover:-translate-x-0.5 hover:-translate-y-1 hover:-rotate-[0.6deg] hover:shadow-sticker-lg ${sizeStyles[project.size]}`}
     >
       {/* Media: a banner on mobile, the full card face from md up */}
       <div className="relative aspect-[16/10] w-full md:absolute md:inset-0 md:aspect-auto">
@@ -154,17 +154,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       {/* Content: below the media on mobile, overlaid in the scrim on md+ */}
       <div className="relative flex flex-1 flex-col justify-end p-5 md:absolute md:inset-x-0 md:bottom-0 md:p-6">
         <div className="flex items-center gap-2.5">
-          <span className="font-mono text-[10px] text-zinc-400 md:text-white/50">
+          <span className="font-mono text-[10px] text-faint md:text-white/60">
             {position}
           </span>
           {project.context && (
-            <span className="font-mono text-[10px] uppercase tracking-label text-zinc-400 md:text-white/60">
+            <span className="font-mono text-[10px] uppercase tracking-label text-muted md:text-white/75">
               {project.context}
             </span>
           )}
         </div>
 
-        <h3 className="mt-2 font-display text-lg font-semibold leading-snug tracking-tight text-zinc-900 dark:text-white md:text-white md:drop-shadow-sm">
+        <h3 className="mt-2 font-display text-lg font-bold leading-snug tracking-tight text-ink md:text-white md:drop-shadow-sm">
           {project.title}
         </h3>
 
@@ -172,7 +172,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             grid-rows 0fr→1fr animates height smoothly without a magic max-height. */}
         <div className="md:grid md:grid-rows-[0fr] md:transition-[grid-template-rows] md:duration-500 md:ease-smooth md:group-hover:grid-rows-[1fr] md:group-focus-within:grid-rows-[1fr] md:group-focus:grid-rows-[1fr]">
           <div className="md:overflow-hidden">
-            <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 md:pt-1 md:text-white/75">
+            <p className="mt-2 text-sm leading-relaxed text-muted md:pt-1 md:text-white/80">
               {project.description}
             </p>
           </div>
@@ -182,7 +182,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {project.tech.map((tech) => (
             <span
               key={tech}
-              className="tag md:border-white/15 md:bg-white/10 md:text-white/80 md:backdrop-blur-sm"
+              className="tag md:border-white/25 md:bg-white/10 md:text-white/90 md:backdrop-blur-sm"
             >
               {tech}
             </span>
@@ -197,7 +197,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline font-mono text-[11px] uppercase tracking-label text-zinc-600 hover:text-primary-700 dark:text-zinc-300 md:text-white/80 md:hover:text-primary-300"
+                className="link-underline font-mono text-[11px] uppercase tracking-label text-muted hover:text-accent-ink md:text-white/85 md:hover:text-pop"
               >
                 <Icon className="h-3 w-3" />
                 {label}

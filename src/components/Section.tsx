@@ -15,8 +15,11 @@ interface SectionProps {
   className?: string
 }
 
+/** "Selected work" → "~/selected-work": section labels read as paths. */
+const toPath = (label: string) => `~/${label.toLowerCase().replace(/\s+/g, '-')}`
+
 /**
- * Shared section shell: numbered mono marker, hairline rule, display heading,
+ * Shared section shell: index sticker, path-style label, display heading,
  * optional intro. Left-aligned by design — a centred badge/title/subtitle stack
  * repeated six times is what makes portfolios read as templates.
  */
@@ -36,7 +39,7 @@ export default function Section({
     <section
       id={id}
       className={`scroll-mt-24 py-24 md:py-32 ${
-        muted ? 'bg-zinc-50 dark:bg-zinc-900/40' : ''
+        muted ? 'bg-band' : ''
       } ${className}`}
     >
       <div className="container-page">
@@ -47,20 +50,20 @@ export default function Section({
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 md:mb-16"
         >
-          <div className="flex items-center gap-4">
-            <span className="mono-label text-primary-700 dark:text-primary-400">
-              {index}
+          <div className="flex items-center gap-3">
+            <span className="index-chip">{index}</span>
+            <span className="font-mono text-sm text-muted">
+              <span className="sr-only">{label}</span>
+              <span aria-hidden="true">{toPath(label)}</span>
             </span>
-            <span className="h-px w-10 bg-primary-500/50" aria-hidden="true" />
-            <span className="mono-label">{label}</span>
           </div>
 
-          <h2 className="mt-5 max-w-3xl text-3xl font-semibold leading-[1.1] sm:text-4xl md:text-5xl">
+          <h2 className="mt-5 max-w-3xl text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-4xl md:text-5xl">
             {title}
           </h2>
 
           {intro && (
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
               {intro}
             </p>
           )}

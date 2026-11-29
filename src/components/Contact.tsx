@@ -101,7 +101,7 @@ export default function Contact() {
   }
 
   const inputClass =
-    'w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 transition-colors duration-300 placeholder:text-zinc-400 hover:border-zinc-300 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-600'
+    'w-full rounded-xl border-sticker bg-raised px-4 py-3 text-sm text-ink transition-all duration-200 placeholder:text-faint focus:-translate-x-px focus:-translate-y-px focus:bg-surface focus:shadow-sticker focus:outline-none focus:ring-0'
 
   const labelClass = 'mono-label mb-2 block'
 
@@ -126,10 +126,8 @@ export default function Contact() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -16, scale: 0.97 }}
               transition={{ duration: 0.25 }}
-              className={`pointer-events-auto flex items-center gap-3 rounded-full border px-5 py-3 shadow-lg backdrop-blur-md ${
-                toast.type === 'success'
-                  ? 'border-primary-500/40 bg-primary-50/95 text-primary-900 dark:bg-primary-950/90 dark:text-primary-100'
-                  : 'border-red-300 bg-red-50/95 text-red-900 dark:border-red-800 dark:bg-red-950/90 dark:text-red-100'
+              className={`pointer-events-auto flex items-center gap-3 rounded-xl border-sticker px-5 py-3 shadow-sticker ${
+                toast.type === 'success' ? 'bg-fresh text-fresh-on' : 'bg-accent text-accent-on'
               }`}
             >
               {toast.type === 'success' ? (
@@ -149,7 +147,7 @@ export default function Contact() {
           <p className="mono-label">Email</p>
           <a
             href={`mailto:${site.email}`}
-            className="link-underline mt-3 block break-words font-display text-2xl font-semibold tracking-tight md:text-3xl"
+            className="link-underline mt-3 block break-words font-display text-2xl font-extrabold tracking-tight md:text-3xl"
           >
             {site.email}
           </a>
@@ -169,13 +167,13 @@ export default function Contact() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between border-b border-zinc-200 py-3.5 transition-colors duration-300 hover:border-primary-500 dark:border-zinc-800"
+                  className="group flex items-center justify-between border-b-[1.5px] border-hair py-3.5 transition-colors duration-300 hover:border-accent"
                 >
-                  <span className="flex items-center gap-3 text-sm font-medium">
-                    <Icon className="h-4 w-4 text-zinc-400 transition-colors duration-300 group-hover:text-primary-500" />
+                  <span className="flex items-center gap-3 font-mono text-sm">
+                    <Icon className="h-4 w-4 text-faint transition-colors duration-300 group-hover:text-accent-ink" />
                     {label}
                   </span>
-                  <FiArrowUpRight className="h-4 w-4 text-zinc-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-700 dark:group-hover:text-primary-400" />
+                  <FiArrowUpRight className="h-4 w-4 text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-ink" />
                 </a>
               </li>
             ))}
@@ -189,7 +187,7 @@ export default function Contact() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           onSubmit={handleSubmit}
-          className="surface rounded-2xl p-6 md:p-8"
+          className="card p-6 md:p-8"
           noValidate
         >
           <div className="grid gap-5 sm:grid-cols-2">
@@ -265,19 +263,24 @@ export default function Contact() {
               {isSubmitting ? (
                 <>
                   <FiLoader className="h-4 w-4 animate-spin" />
-                  Sending
+                  sending…
                 </>
               ) : (
                 <>
                   <FiSend className="h-4 w-4" />
-                  Send message
+                  <span className="sr-only">Send message</span>
+                  <span aria-hidden="true">./send-message</span>
                 </>
               )}
             </button>
           ) : (
-            <a href={`mailto:${site.email}`} className="btn-primary mt-7 w-full">
+            <a
+              href={`mailto:${site.email}`}
+              className="btn-primary mt-7 w-full"
+              aria-label="Email me directly"
+            >
               <FiSend className="h-4 w-4" />
-              Email me directly
+              ./email-me
             </a>
           )}
         </motion.form>

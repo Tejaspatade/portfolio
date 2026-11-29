@@ -12,7 +12,11 @@ import { useTheme } from '../context/theme'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { ASSETS, useAsset } from '../lib/assets'
 import { navLinks, sectionIds, site } from '../data/site'
-import type { SectionId } from '../types'
+import type { NavLink, SectionId } from '../types'
+
+/** Nav labels render as shell paths: Work → "~/work". */
+const toPath = (link: NavLink) =>
+  `~/${link.label.toLowerCase()}`
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -67,7 +71,7 @@ export default function Navbar() {
     <>
       <a
         href="#experience"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[60] focus:rounded-full focus:bg-zinc-900 focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white dark:focus:bg-white dark:focus:text-zinc-900"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[60] focus:rounded-xl focus:border-sticker focus:bg-pop focus:px-5 focus:py-2.5 focus:font-mono focus:text-sm focus:text-pop-on"
       >
         Skip to content
       </a>
@@ -75,8 +79,8 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-smooth ${
           scrolled
-            ? 'border-b border-zinc-200 bg-white/80 backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/80'
-            : 'border-b border-transparent'
+            ? 'border-b-sticker bg-bg/85 backdrop-blur-xl'
+            : 'border-b-sticker border-transparent'
         }`}
       >
         <nav className="container-page flex h-[4.5rem] items-center justify-between">
@@ -86,10 +90,10 @@ export default function Navbar() {
             className="group flex items-center gap-3"
             aria-label={`${site.name} — back to top`}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-300 font-mono text-xs font-medium transition-colors duration-300 group-hover:border-primary-500 group-hover:text-primary-700 dark:border-zinc-700 dark:group-hover:text-primary-400">
+            <span className="flex h-9 w-9 -rotate-6 items-center justify-center rounded-xl border-sticker bg-pop font-mono text-xs font-medium text-pop-on shadow-sticker-sm transition-transform duration-300 ease-bounce group-hover:rotate-3 group-hover:scale-110">
               {site.initials}
             </span>
-            <span className="hidden font-display text-[15px] font-semibold tracking-tight sm:block">
+            <span className="hidden font-display text-base font-bold tracking-tight sm:block">
               {site.name}
             </span>
           </button>
@@ -103,54 +107,55 @@ export default function Navbar() {
                   key={link.href}
                   onClick={() => scrollTo(link.href)}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`relative px-3.5 py-2 font-mono text-[11px] uppercase tracking-label transition-colors duration-300 ${
-                    isActive
-                      ? 'text-zinc-900 dark:text-white'
-                      : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+                  aria-label={link.label}
+                  className={`relative px-3 py-1.5 font-mono text-[13px] transition-colors duration-300 ${
+                    isActive ? 'text-pop-on' : 'text-muted hover:text-ink'
                   }`}
                 >
-                  {link.label}
                   {isActive && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-x-3 -bottom-0.5 h-px bg-primary-500"
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-0 rounded-lg border-sticker bg-pop shadow-sticker-sm"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      aria-hidden="true"
                     />
                   )}
+                  <span className="relative">{toPath(link)}</span>
                 </button>
               )
             })}
           </div>
 
           {/* Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             {hasResume && (
               <a
                 href={ASSETS.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 font-mono text-[11px] uppercase tracking-label transition-colors duration-300 hover:border-primary-500 hover:text-primary-700 dark:border-zinc-700 dark:hover:text-primary-400 md:inline-flex"
+                aria-label="Résumé (PDF)"
+                className="btn-outline hidden px-3.5 py-2 text-xs shadow-sticker-sm md:inline-flex"
               >
-                Résumé
+                resume.pdf
                 <FiDownload className="h-3 w-3" />
               </a>
             )}
 
             <button
               onClick={toggle}
-              className="rounded-full p-2.5 text-zinc-500 transition-colors duration-300 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+              className="icon-btn"
               aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
             >
-              {dark ? <FiSun size={17} /> : <FiMoon size={17} />}
+              {dark ? <FiSun size={16} /> : <FiMoon size={16} />}
             </button>
 
             <button
               onClick={() => setOpen(true)}
-              className="rounded-full p-2.5 text-zinc-500 transition-colors duration-300 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white md:hidden"
+              className="icon-btn md:hidden"
               aria-label="Open menu"
               aria-expanded={open}
             >
-              <HiMenuAlt4 size={20} />
+              <HiMenuAlt4 size={18} />
             </button>
           </div>
         </nav>
@@ -158,12 +163,12 @@ export default function Navbar() {
         {/* Reading progress */}
         <motion.div
           style={{ scaleX: progress }}
-          className="h-px origin-left bg-primary-500"
+          className="h-[3px] origin-left bg-accent"
           aria-hidden="true"
         />
       </header>
 
-      {/* Mobile sheet — full screen, oversized type */}
+      {/* Mobile sheet — full screen, oversized paths */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -171,7 +176,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[55] bg-white dark:bg-zinc-950 md:hidden"
+            className="fixed inset-0 z-[55] bg-bg md:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Navigation"
@@ -179,11 +184,11 @@ export default function Navbar() {
             <div className="container-page flex h-[4.5rem] items-center justify-end">
               <button
                 onClick={() => setOpen(false)}
-                className="rounded-full p-2.5 text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                className="icon-btn"
                 aria-label="Close menu"
                 autoFocus
               >
-                <HiX size={22} />
+                <HiX size={18} />
               </button>
             </div>
 
@@ -195,11 +200,12 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: 0.04 * i }}
                   onClick={() => scrollTo(link.href)}
-                  className="group flex items-baseline gap-4 border-b border-zinc-200 py-5 text-left dark:border-zinc-800"
+                  aria-label={link.label}
+                  className="group flex items-baseline gap-4 border-b border-hair py-5 text-left"
                 >
                   <span className="mono-label w-6">{`0${i + 1}`}</span>
-                  <span className="font-display text-3xl font-semibold tracking-tight transition-colors group-hover:text-primary-700 dark:group-hover:text-primary-400">
-                    {link.label}
+                  <span className="font-mono text-3xl font-medium transition-colors group-hover:text-accent-ink">
+                    {toPath(link)}
                   </span>
                 </motion.button>
               ))}
@@ -211,9 +217,10 @@ export default function Navbar() {
                   href={ASSETS.resume}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Résumé (PDF)"
                   className="btn-primary"
                 >
-                  Résumé
+                  resume.pdf
                   <FiDownload className="h-4 w-4" />
                 </a>
               )}
@@ -223,7 +230,7 @@ export default function Navbar() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition-colors hover:border-primary-500 hover:text-primary-700 dark:border-zinc-800 dark:text-zinc-300 dark:hover:text-primary-400"
+                  className="icon-btn h-11 w-11"
                   aria-label={label}
                 >
                   <Icon size={17} />
@@ -231,7 +238,7 @@ export default function Navbar() {
               ))}
               <a
                 href={`mailto:${site.email}`}
-                className="link-underline font-mono text-xs text-zinc-500 dark:text-zinc-400"
+                className="link-underline font-mono text-xs text-muted"
               >
                 {site.email}
                 <FiArrowUpRight className="h-3 w-3" />

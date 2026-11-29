@@ -25,7 +25,7 @@ function CompanyMark({ experience }: { experience: ExperienceType }) {
 
   return (
     <span
-      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 font-display text-base font-semibold text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+      className="flex h-12 w-12 shrink-0 -rotate-6 items-center justify-center rounded-xl border-sticker bg-pop font-display text-lg font-extrabold text-pop-on shadow-sticker-sm"
       aria-hidden="true"
     >
       {experience.company.charAt(0)}
@@ -53,7 +53,7 @@ function RoleCard({ experience, index }: { experience: ExperienceType; index: nu
           openable in a new tab. */}
       <Link
         to={`/experience/${experience.id}`}
-        className="group relative block rounded-2xl border border-zinc-200 bg-white p-6 transition-all duration-500 ease-smooth hover:-translate-y-0.5 hover:border-primary-500/50 hover:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.18)] dark:border-zinc-800 dark:bg-zinc-900 md:p-8"
+        className="card card-hover group relative block p-6 md:p-8"
       >
         <div className="flex items-start gap-5">
           <CompanyMark experience={experience} />
@@ -61,15 +61,15 @@ function RoleCard({ experience, index }: { experience: ExperienceType; index: nu
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="text-xl font-semibold tracking-tight md:text-2xl">
+                <h3 className="text-xl font-bold tracking-tight md:text-2xl">
                   {experience.role}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-primary-700 dark:text-primary-400">
+                <p className="mt-1 font-mono text-sm font-medium text-accent-ink">
                   {experience.company}
                 </p>
               </div>
 
-              <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-zinc-400 transition-all duration-500 ease-smooth group-hover:border-primary-500 group-hover:bg-primary-500 group-hover:text-zinc-950 dark:border-zinc-700">
+              <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-sticker bg-surface text-ink shadow-sticker-sm transition-all duration-300 ease-bounce group-hover:rotate-12 group-hover:bg-accent group-hover:text-accent-on">
                 <FiArrowUpRight className="h-4 w-4" />
               </span>
             </div>
@@ -83,7 +83,7 @@ function RoleCard({ experience, index }: { experience: ExperienceType; index: nu
           </div>
         </div>
 
-        <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-muted">
           {experience.description}
         </p>
 
@@ -96,10 +96,10 @@ function RoleCard({ experience, index }: { experience: ExperienceType; index: nu
         </div>
 
         {/* Counts double as a preview of what the detail page holds */}
-        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-zinc-200 pt-5 dark:border-zinc-800">
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-hair pt-5">
           {experience.clients && (
             <span className="mono-label">
-              <span className="text-zinc-900 dark:text-white">
+              <span className="text-ink">
                 {String(experience.clients.length).padStart(2, '0')}
               </span>{' '}
               clients
@@ -107,14 +107,14 @@ function RoleCard({ experience, index }: { experience: ExperienceType; index: nu
           )}
           {experience.projects && (
             <span className="mono-label">
-              <span className="text-zinc-900 dark:text-white">
+              <span className="text-ink">
                 {String(experience.projects.length).padStart(2, '0')}
               </span>{' '}
               projects
             </span>
           )}
-          <span className="mono-label ml-auto text-primary-700 transition-colors dark:text-primary-400">
-            Read the detail →
+          <span className="ml-auto font-mono text-xs font-medium text-accent-ink" aria-hidden="true">
+            ./read-more →
           </span>
         </div>
       </Link>
@@ -154,14 +154,14 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="surface-muted rounded-2xl p-6"
+              className="panel p-6"
             >
               <span className="mono-label">{item.period}</span>
-              <h4 className="mt-3 font-display text-lg font-semibold tracking-tight">
+              <h4 className="mt-3 font-display text-lg font-bold tracking-tight">
                 {item.degree}
               </h4>
-              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{item.school}</p>
-              <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p className="mt-1 font-mono text-xs text-accent-ink">{item.school}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
                 {item.summary}
               </p>
               <div className="mt-5 flex flex-wrap gap-1.5">

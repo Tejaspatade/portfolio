@@ -30,19 +30,19 @@ function Portrait() {
   const state = useAsset(ASSETS.profile)
 
   return (
-    <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="card relative aspect-[4/5] -rotate-2 overflow-hidden p-3 pb-12 transition-transform duration-300 ease-bounce hover:rotate-0">
       {state === 'present' ? (
         <img
           src={ASSETS.profile}
           alt={site.name}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover"
+          className="h-full w-full rounded-lg border-sticker object-cover"
         />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-grid">
+        <div className="relative flex h-full w-full items-center justify-center rounded-lg border-sticker bg-raised">
           <span
-            className="font-display text-7xl font-semibold text-zinc-300 dark:text-zinc-700"
+            className="font-display text-7xl font-extrabold text-faint/50"
             aria-hidden="true"
           >
             {site.initials}
@@ -50,10 +50,13 @@ function Portrait() {
         </div>
       )}
 
+      {/* Polaroid caption strip */}
       <span
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary-500 to-transparent"
+        className="absolute inset-x-0 bottom-3 text-center font-hand text-xl text-muted"
         aria-hidden="true"
-      />
+      >
+        that&apos;s me!
+      </span>
     </div>
   )
 }
@@ -88,11 +91,11 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl space-y-5 text-[17px] leading-relaxed text-zinc-600 dark:text-zinc-400"
+            className="max-w-2xl space-y-5 text-[17px] leading-relaxed text-muted"
           >
             <p>
               I&apos;m a software engineer at{' '}
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">
+              <span className="font-semibold text-ink">
                 Byteridge
               </span>
               , where since 2024 I&apos;ve built production enterprise, fintech and
@@ -110,7 +113,7 @@ export default function About() {
             </p>
           </motion.div>
 
-          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800">
+          <div className="mt-12 grid gap-4">
             {principles.map((principle, index) => (
               <motion.article
                 key={principle.index}
@@ -122,16 +125,16 @@ export default function About() {
                   delay: 0.12 + index * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex gap-5 bg-white p-6 transition-colors duration-300 hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900 md:gap-7 md:p-7"
+                className="card card-hover group flex gap-5 p-6 md:gap-7 md:p-7"
               >
-                <span className="mono-label shrink-0 pt-1 transition-colors duration-300 group-hover:text-primary-700 dark:group-hover:text-primary-400">
+                <span className="shrink-0 pt-0.5 font-mono text-xs font-medium text-accent-ink">
                   {principle.index}
                 </span>
                 <div>
-                  <h3 className="font-display text-base font-semibold tracking-tight">
+                  <h3 className="font-display text-base font-bold tracking-tight">
                     {principle.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     {principle.body}
                   </p>
                 </div>

@@ -49,12 +49,23 @@ There is no test suite. Before you consider a change done, run `npm run build` a
 
 ## Conventions
 
-- **Design tokens** are in `tailwind.config.js`:
-  - One accent colour, `primary` (amber/gold). Use 700 for text on light backgrounds, 300 or 400 for text on dark ones, and 500 for fills.
-  - Fonts: `font-display` (Space Grotesk) for headings, `font-sans` (Inter) for prose, `font-mono` (JetBrains Mono) for all metadata such as dates, labels and tech tags.
-  - Width: `max-w-page`.
+- **Visual identity:** light mode is "Sticker Sheet" (sky background, ink outlines, hard offset shadows, tomato/sunflower/mint). Dark mode is "Bubblegum Terminal" (plum background, bubblegum/lemon/aqua).
+- **Colours are semantic tokens.** Each one is a CSS variable in `src/index.css` (`:root` for light, `.dark` for dark), mapped in `tailwind.config.js`:
+  - Surfaces: `bg`, `band` (alternating sections), `surface`, `raised`.
+  - Text: `ink`, `muted`, `faint`.
+  - Borders: `line` (outlines), `hair` (subtle dividers).
+  - Accents: `accent` / `accent-ink` / `accent-on`, `pop` / `pop-on`, `fresh` / `fresh-on`. Use `accent-ink` for accent-coloured text and `*-on` for text placed on a fill.
 
-  Shared utility classes such as `container-page`, `mono-label`, `btn-primary` and `btn-outline` are defined in `src/index.css`.
+  Never use raw palette colours (`zinc-*`, hex values) or `dark:` colour variants in components. Add or change a token instead. Exceptions: the white-on-scrim text over project media, and the `tone-*` placeholder gradients in `index.css`.
+- **Sticker primitives:** `border-sticker` (2px ink in light, 1.5px plum in dark) and `shadow-sticker-sm` / `shadow-sticker` / `shadow-sticker-lg` (hard offset). Component classes in `index.css` include `card`, `card-hover`, `panel`, `btn-primary`, `btn-outline`, `btn-pop`, `icon-btn`, `sticker`, `index-chip`, `tag`, `tag-accent` and `mono-label`.
+- **Code-style UI in both themes.** Nav links are `~/path`, section labels are `~/label` (from `Section.tsx`), and buttons read as commands (`./see-work`, `cd ~`, `./send-message`). Every code-style label carries a plain-English `aria-label` or `sr-only` text for screen readers.
+- **Per-theme personality is CSS-only:**
+  - `.greeting`: handwritten in light, `> prompt▍` in dark.
+  - `.name-mark`: scribbled underline in light, gradient text in dark.
+
+  Keep a single markup structure and let `.dark` restyle it.
+- **Fonts:** `font-display` (Bricolage Grotesque) for headings, `font-sans` (DM Sans) for prose, `font-mono` (JetBrains Mono) for every code-style surface, `font-hand` (Caveat) for scribbles. They load from Google Fonts in `index.html`.
+- **Width:** `max-w-page`.
 - **Motion:** use Framer Motion with `useReducedMotion()`, and set `initial` to `false` when the user prefers reduced motion. The easing used throughout is `[0.22, 1, 0.36, 1]` (Tailwind: `ease-smooth`).
 - **Layout:** sections are left-aligned on purpose. Avoid centred badge/title/subtitle stacks.
 - **Project grid:** the bento layout in `data/projects.ts` is tuned to tile seven cards on a 4-column grid. If you add, remove or reorder projects, recheck the `size` values (the diagram is in that file).

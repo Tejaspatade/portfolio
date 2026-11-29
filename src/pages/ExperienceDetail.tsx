@@ -86,13 +86,16 @@ export default function ExperienceDetail() {
     return (
       <div className="flex min-h-screen items-center justify-center px-6">
         <div className="text-center">
-          <p className="mono-label">404</p>
-          <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight">
+          <span className="sticker -rotate-3 bg-pop text-pop-on">404</span>
+          <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight">
             No such role
           </h1>
-          <Link to="/" className="btn-outline mt-8">
+          <p className="mt-3 font-mono text-sm text-muted">
+            cat: {id}: no such file or directory
+          </p>
+          <Link to="/" className="btn-outline mt-8" aria-label="Back to portfolio">
             <FiArrowLeft className="h-4 w-4" />
-            Back to portfolio
+            cd ~
           </Link>
         </div>
       </div>
@@ -109,20 +112,21 @@ export default function ExperienceDetail() {
   return (
     <div className="min-h-screen">
       {/* Back bar */}
-      <div className="sticky top-0 z-40 border-b border-zinc-200 bg-white/80 backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/80">
+      <div className="sticky top-0 z-40 border-b-sticker bg-bg/85 backdrop-blur-xl">
         <div className="container-page flex h-16 items-center">
           <Link
             to="/"
-            className="group flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-label text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+            className="btn-outline group px-3.5 py-2 text-xs shadow-sticker-sm"
+            aria-label="Back to portfolio"
           >
             <FiArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" />
-            Back to portfolio
+            cd ..
           </Link>
         </div>
       </div>
 
       {/* Masthead */}
-      <header className="relative overflow-hidden border-b border-zinc-200 dark:border-zinc-800">
+      <header className="relative overflow-hidden border-b-sticker">
         <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 bg-bloom" aria-hidden="true" />
 
@@ -141,7 +145,7 @@ export default function ExperienceDetail() {
                 />
               ) : (
                 <span
-                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-200 bg-white font-display text-base font-semibold text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                  className="flex h-12 w-12 -rotate-6 items-center justify-center rounded-xl border-sticker bg-pop font-display text-lg font-extrabold text-pop-on shadow-sticker-sm"
                   aria-hidden="true"
                 >
                   {experience.company.charAt(0)}
@@ -150,11 +154,11 @@ export default function ExperienceDetail() {
               <span className="mono-label">{experience.period}</span>
             </div>
 
-            <h1 className="mt-7 max-w-3xl font-display text-3xl font-semibold leading-[1.05] tracking-tight sm:text-4xl md:text-5xl">
+            <h1 className="mt-7 max-w-3xl font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-4xl md:text-5xl">
               {experience.role}
             </h1>
 
-            <p className="mt-3 text-lg font-medium text-primary-700 dark:text-primary-400">
+            <p className="mt-3 font-mono text-lg font-medium text-accent-ink">
               {experience.website ? (
                 <a
                   href={experience.website}
@@ -197,10 +201,10 @@ export default function ExperienceDetail() {
           <div className="space-y-20">
             <section id="overview" className="scroll-mt-28">
               <motion.div {...fade()}>
-                <h2 className="font-display text-2xl font-semibold tracking-tight">
+                <h2 className="font-display text-2xl font-extrabold tracking-tight">
                   Overview
                 </h2>
-                <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-muted">
                   {experience.description}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-1.5">
@@ -215,17 +219,17 @@ export default function ExperienceDetail() {
 
             <section id="achievements" className="scroll-mt-28">
               <motion.div {...fade(0.05)}>
-                <h2 className="font-display text-2xl font-semibold tracking-tight">
+                <h2 className="font-display text-2xl font-extrabold tracking-tight">
                   What I did
                 </h2>
-                <ul className="mt-7 grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800 sm:grid-cols-2">
+                <ul className="mt-7 grid gap-4 sm:grid-cols-2">
                   {experience.achievements.map((achievement) => (
                     <li
                       key={achievement}
-                      className="flex items-start gap-3.5 bg-white p-6 dark:bg-zinc-950"
+                      className="card flex items-start gap-3.5 p-5 shadow-sticker-sm"
                     >
-                      <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary-500" />
-                      <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink" />
+                      <p className="text-sm leading-relaxed text-muted">
                         {achievement}
                       </p>
                     </li>
@@ -237,7 +241,7 @@ export default function ExperienceDetail() {
             {experience.projects && experience.projects.length > 0 && (
               <section id="projects" className="scroll-mt-28">
                 <motion.div {...fade(0.05)}>
-                  <h2 className="font-display text-2xl font-semibold tracking-tight">
+                  <h2 className="font-display text-2xl font-extrabold tracking-tight">
                     Projects
                   </h2>
                   <div className="mt-7 space-y-4">
@@ -252,10 +256,10 @@ export default function ExperienceDetail() {
                           delay: Math.min(index, 3) * 0.06,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="surface rounded-2xl p-6 transition-colors duration-300 hover:border-primary-500/40 md:p-8"
+                        className="card card-hover p-6 md:p-8"
                       >
                         <div className="flex items-baseline gap-3">
-                          <span className="mono-label">
+                          <span className="index-chip">
                             {String(index + 1).padStart(2, '0')}
                           </span>
                           <h3 className="font-display text-lg font-semibold tracking-tight">
@@ -263,7 +267,7 @@ export default function ExperienceDetail() {
                           </h3>
                         </div>
 
-                        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
                           {project.description}
                         </p>
 
@@ -275,13 +279,13 @@ export default function ExperienceDetail() {
                           ))}
                         </div>
 
-                        <ul className="mt-6 space-y-2.5 border-t border-zinc-200 pt-5 dark:border-zinc-800">
+                        <ul className="mt-6 space-y-2.5 border-t border-hair pt-5">
                           {project.highlights.map((highlight) => (
                             <li
                               key={highlight}
-                              className="flex items-start gap-2.5 text-sm text-zinc-600 dark:text-zinc-400"
+                              className="flex items-start gap-2.5 text-sm text-muted"
                             >
-                              <FiStar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary-500" />
+                              <FiStar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-ink" />
                               {highlight}
                             </li>
                           ))}
@@ -297,14 +301,14 @@ export default function ExperienceDetail() {
               {experience.teams && experience.teams.length > 0 && (
                 <section id="teams" className="scroll-mt-28">
                   <motion.div {...fade()}>
-                    <h2 className="font-display text-2xl font-semibold tracking-tight">
+                    <h2 className="font-display text-2xl font-extrabold tracking-tight">
                       Teams
                     </h2>
                     <ul className="mt-7 space-y-3">
                       {experience.teams.map((team) => (
                         <li
                           key={team.name}
-                          className="surface flex items-center justify-between gap-4 rounded-xl p-5"
+                          className="card flex items-center justify-between gap-4 rounded-xl p-5 shadow-sticker-sm"
                         >
                           <div>
                             <p className="text-sm font-medium">{team.name}</p>
@@ -323,14 +327,14 @@ export default function ExperienceDetail() {
               {experience.clients && experience.clients.length > 0 && (
                 <section id="clients" className="scroll-mt-28">
                   <motion.div {...fade(0.05)}>
-                    <h2 className="font-display text-2xl font-semibold tracking-tight">
+                    <h2 className="font-display text-2xl font-extrabold tracking-tight">
                       Clients
                     </h2>
                     <ul className="mt-7 space-y-3">
                       {experience.clients.map((client) => (
                         <li
                           key={client.name}
-                          className="surface flex items-center justify-between gap-4 rounded-xl p-5"
+                          className="card flex items-center justify-between gap-4 rounded-xl p-5 shadow-sticker-sm"
                         >
                           <p className="text-sm font-medium">{client.name}</p>
                           <span className="mono-label shrink-0 text-right">
@@ -357,18 +361,18 @@ export default function ExperienceDetail() {
                       <button
                         onClick={() => scrollToSection(sectionId)}
                         aria-current={isActive ? 'true' : undefined}
-                        className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-mono text-[11px] uppercase tracking-label transition-colors duration-300 ${
+                        className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-mono text-xs transition-colors duration-300 ${
                           isActive
-                            ? 'bg-primary-500/10 text-primary-700 dark:text-primary-300'
-                            : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+                            ? 'border-sticker bg-pop text-pop-on shadow-sticker-sm'
+                            : 'border-sticker border-transparent text-muted hover:text-ink'
                         }`}
                       >
                         <Icon
                           className={`h-3.5 w-3.5 shrink-0 ${
-                            isActive ? 'text-primary-500' : 'text-zinc-400 dark:text-zinc-600'
+                            isActive ? 'text-pop-on' : 'text-faint'
                           }`}
                         />
-                        {label}
+                        #{label.toLowerCase()}
                       </button>
                     </li>
                   )
@@ -381,17 +385,17 @@ export default function ExperienceDetail() {
 
       {/* Mobile section pills */}
       <div className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 lg:hidden">
-        <div className="flex items-center gap-1 rounded-full border border-zinc-200 bg-white/90 px-2 py-1.5 shadow-lg backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/90">
+        <div className="flex items-center gap-1 rounded-2xl border-sticker bg-surface px-2 py-1.5 shadow-sticker">
           {availableSections.map(({ id: sectionId, label, icon: Icon }) => (
             <button
               key={sectionId}
               onClick={() => scrollToSection(sectionId)}
               aria-label={label}
               aria-current={activeSection === sectionId ? 'true' : undefined}
-              className={`rounded-full p-2 transition-colors duration-300 ${
+              className={`rounded-lg p-2 transition-colors duration-300 ${
                 activeSection === sectionId
-                  ? 'bg-primary-500 text-zinc-950'
-                  : 'text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
+                  ? 'bg-accent text-accent-on'
+                  : 'text-faint hover:text-ink'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />

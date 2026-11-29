@@ -3,12 +3,55 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────
-   Base
-   Fonts are loaded from index.html (preconnect + <link>) so they
-   are not render-blocking behind a CSS @import.
+   Theme tokens
+   Light = "Sticker Sheet", dark = "Bubblegum Terminal". Values are
+   space-separated RGB channels so Tailwind's /<alpha> modifiers work.
+   Every colour in the UI comes from here via tailwind.config.js.
    ───────────────────────────────────────────────────────────── */
 
 @layer base {
+  :root {
+    --bg: 232 242 255; /* sky */
+    --band: 219 234 255; /* deeper sky for alternating sections */
+    --surface: 255 255 255;
+    --raised: 244 249 255;
+    --ink: 27 31 59;
+    --muted: 74 80 112;
+    --faint: 120 126 160;
+    --line: 27 31 59; /* outlines are ink: the sticker look */
+    --hair: 196 211 236;
+    --accent: 255 90 78; /* tomato */
+    --accent-ink: 200 49 38; /* tomato dark enough for small text */
+    --on-accent: 27 31 59;
+    --pop: 255 201 60; /* sunflower */
+    --on-pop: 27 31 59;
+    --fresh: 61 220 151; /* mint */
+    --on-fresh: 27 31 59;
+    --shadow: 27 31 59;
+    --bw: 2px;
+  }
+
+  .dark {
+    --bg: 30 21 48; /* plum */
+    --band: 25 17 41;
+    --surface: 42 31 66;
+    --raised: 36 26 57;
+    --ink: 246 238 255;
+    --muted: 205 191 230;
+    --faint: 150 132 186;
+    --line: 74 56 112;
+    --hair: 58 43 88;
+    --accent: 255 122 198; /* bubblegum */
+    --accent-ink: 255 122 198;
+    --on-accent: 30 21 48;
+    --pop: 255 230 109; /* lemon */
+    --on-pop: 30 21 48;
+    --fresh: 124 242 230; /* aqua */
+    --on-fresh: 30 21 48;
+    --shadow: 14 9 26;
+    --bw: 1.5px;
+  }
+
   html {
     scroll-behavior: smooth;
     /* Offset for the fixed navbar when jumping to a section. */
@@ -17,15 +60,14 @@
   }
 
   body {
-    @apply bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+    @apply bg-bg font-sans text-ink antialiased;
     @apply transition-colors duration-300;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
-  /* Display type is set tight; prose stays comfortable. */
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     @apply font-display tracking-tight;
     text-wrap: balance;
   }
@@ -35,16 +77,12 @@
   }
 
   ::selection {
-    @apply bg-primary-300/50 text-zinc-900;
-  }
-
-  .dark ::selection {
-    @apply bg-primary-500/40 text-white;
+    @apply bg-pop text-pop-on;
   }
 
   /* One visible focus treatment for the whole site. */
   :focus-visible {
-    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white dark:ring-offset-zinc-950;
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
     border-radius: 0.5rem;
   }
 
@@ -58,11 +96,11 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply rounded-full border-[3px] border-solid border-transparent bg-zinc-300 bg-clip-content dark:bg-zinc-700;
+    @apply rounded-full border-[3px] border-solid border-transparent bg-faint/50 bg-clip-content;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-zinc-400 dark:bg-zinc-600;
+    @apply bg-faint;
   }
 }
 
@@ -75,48 +113,77 @@
     @apply mx-auto w-full max-w-page px-6 sm:px-8;
   }
 
-  /* Small uppercase monospace metadata: section indices, dates, counts. */
+  /* Small uppercase monospace metadata: dates, counts, field labels. */
   .mono-label {
-    @apply font-mono text-[11px] uppercase tracking-label text-zinc-500 dark:text-zinc-400;
+    @apply font-mono text-[11px] uppercase tracking-label text-muted;
   }
 
-  .surface {
-    @apply border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900;
+  /* The sticker card: outline + hard offset shadow. */
+  .card {
+    @apply rounded-2xl border-sticker bg-surface shadow-sticker;
   }
 
-  /* Raised surface for cards that sit on a tinted band. */
-  .surface-muted {
-    @apply border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900;
-  }
-
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold;
+  /* Lifts towards the light and grows its shadow, like peeling a sticker. */
+  .card-hover {
     @apply transition-all duration-300 ease-smooth;
+    @apply hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-sticker-lg;
+  }
+
+  /* Outline-only panel, for content that should sit lower than a card. */
+  .panel {
+    @apply rounded-2xl border-sticker bg-raised;
+  }
+
+  /* Buttons read as commands: mono type, outline, press-down on click. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-sticker px-5 py-3;
+    @apply font-mono text-sm font-medium shadow-sticker;
+    @apply transition-all duration-200 ease-smooth;
+    @apply hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-sticker-lg;
+    @apply active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
   }
 
   .btn-primary {
-    @apply btn bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200;
+    @apply btn bg-accent text-accent-on;
   }
 
   .btn-outline {
-    @apply btn border border-zinc-300 text-zinc-700 dark:border-zinc-700 dark:text-zinc-200;
-    @apply hover:border-zinc-900 hover:text-zinc-900 dark:hover:border-zinc-100 dark:hover:text-white;
+    @apply btn bg-surface text-ink;
   }
 
-  .btn-accent {
-    @apply btn bg-primary-500 text-zinc-950 hover:bg-primary-400;
+  .btn-pop {
+    @apply btn bg-pop text-pop-on;
+  }
+
+  /* Square icon button with the same sticker treatment. */
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border-sticker bg-surface text-ink;
+    @apply shadow-sticker-sm transition-all duration-200 ease-smooth;
+    @apply hover:-translate-x-px hover:-translate-y-px hover:bg-pop hover:text-pop-on hover:shadow-sticker;
+    @apply active:translate-x-px active:translate-y-px active:shadow-none;
+  }
+
+  /* Tilted label stuck onto the page. */
+  .sticker {
+    @apply inline-flex items-center gap-1.5 rounded-full border-sticker px-3 py-1.5;
+    @apply font-display text-xs font-bold shadow-sticker-sm;
+  }
+
+  /* Section index chip, e.g. "01". */
+  .index-chip {
+    @apply inline-flex -rotate-3 items-center rounded-lg border-sticker bg-pop px-2 py-0.5;
+    @apply font-mono text-xs font-medium text-pop-on shadow-sticker-sm;
   }
 
   /* Tech tag / chip. */
   .tag {
-    @apply inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1;
-    @apply font-mono text-[11px] text-zinc-600;
-    @apply dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400;
+    @apply inline-flex items-center rounded-lg border-[1.5px] border-hair bg-raised px-2 py-1;
+    @apply font-mono text-[11px] text-muted;
   }
 
   .tag-accent {
-    @apply inline-flex items-center rounded-md border border-primary-500/30 bg-primary-500/10 px-2 py-1;
-    @apply font-mono text-[11px] text-primary-700 dark:text-primary-300;
+    @apply inline-flex items-center rounded-lg border-[1.5px] border-accent/50 bg-accent/10 px-2 py-1;
+    @apply font-mono text-[11px] text-accent-ink;
   }
 
   /* Inline link with an underline that grows on hover. */
@@ -126,7 +193,7 @@
 
   .link-underline::after {
     content: '';
-    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current;
+    @apply absolute -bottom-0.5 left-0 h-0.5 w-full origin-right scale-x-0 rounded-full bg-accent;
     @apply transition-transform duration-300 ease-smooth;
   }
 
@@ -135,9 +202,83 @@
     @apply origin-left scale-x-100;
   }
 
-  /* Hairline rule used to separate metadata from content. */
   .rule {
-    @apply h-px w-full bg-zinc-200 dark:bg-zinc-800;
+    @apply h-px w-full bg-hair;
+  }
+
+  /* ── Per-theme personality, done in CSS so markup stays single ── */
+
+  /* Hero greeting: a handwritten note in light, a shell prompt in dark. */
+  .greeting {
+    @apply inline-block -rotate-2 font-hand text-[1.7rem] leading-none text-accent-ink;
+  }
+
+  .greeting::after {
+    content: '!';
+  }
+
+  .dark .greeting {
+    @apply rotate-0 font-mono text-lg text-fresh;
+  }
+
+  .dark .greeting::before {
+    content: '> ';
+  }
+
+  .dark .greeting::after {
+    content: '▍';
+    @apply ml-0.5 animate-blink;
+  }
+
+  /* Name: a scribbled underline in light, candy gradient text in dark. */
+  .name-mark {
+    @apply relative inline-block;
+  }
+
+  .name-mark .scribble {
+    @apply pointer-events-none absolute -bottom-[0.12em] -left-[3%] h-[0.22em] w-[106%] text-accent;
+  }
+
+  .name-mark .scribble path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 0.9s 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .dark .name-mark {
+    background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--pop)) 60%, rgb(var(--fresh)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .name-mark .scribble {
+    @apply hidden;
+  }
+
+  /* Project placeholder fills, one per tone. */
+  .tone-ink {
+    background: linear-gradient(135deg, rgb(27 31 59), rgb(52 60 112));
+  }
+
+  .tone-accent {
+    background: linear-gradient(135deg, rgb(255 90 78), rgb(255 150 90));
+  }
+
+  .tone-warm {
+    background: linear-gradient(135deg, rgb(255 201 60), rgb(61 200 140));
+  }
+
+  .dark .tone-ink {
+    background: linear-gradient(135deg, rgb(48 34 78), rgb(72 46 120));
+  }
+
+  .dark .tone-accent {
+    background: linear-gradient(135deg, rgb(255 122 198), rgb(170 90 255));
+  }
+
+  .dark .tone-warm {
+    background: linear-gradient(135deg, rgb(70 190 200), rgb(90 110 255));
   }
 }
 
@@ -146,44 +287,39 @@
    ───────────────────────────────────────────────────────────── */
 
 @layer utilities {
-  /* Fine engineering grid, faded out towards the edges. */
+  /* Graph paper in light, a terminal dot grid in dark; faded at the edges. */
   .bg-grid {
     background-image:
-      linear-gradient(to right, theme(colors.zinc.200) 1px, transparent 1px),
-      linear-gradient(to bottom, theme(colors.zinc.200) 1px, transparent 1px);
-    background-size: 72px 72px;
-    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 75%);
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 75%);
+      linear-gradient(to right, rgb(var(--ink) / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--ink) / 0.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 40%, #000 25%, transparent 80%);
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 40%, #000 25%, transparent 80%);
   }
 
   .dark .bg-grid {
-    background-image:
-      linear-gradient(to right, theme(colors.zinc.800) 1px, transparent 1px),
-      linear-gradient(to bottom, theme(colors.zinc.800) 1px, transparent 1px);
+    background-image: radial-gradient(rgb(var(--line)) 1px, transparent 1px);
+    background-size: 20px 20px;
   }
 
-  /* Soft accent bloom behind the hero. */
+  /* Soft colour blooms behind the hero. */
   .bg-bloom {
-    background-image: radial-gradient(
-      ellipse 60% 50% at 15% 0%,
-      theme(colors.primary.500 / 12%),
-      transparent 70%
-    );
+    background-image:
+      radial-gradient(ellipse 50% 45% at 10% 5%, rgb(var(--pop) / 0.35), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 95% 90%, rgb(var(--fresh) / 0.22), transparent 70%);
   }
 
   .dark .bg-bloom {
-    background-image: radial-gradient(
-      ellipse 60% 50% at 15% 0%,
-      theme(colors.primary.500 / 14%),
-      transparent 70%
-    );
+    background-image:
+      radial-gradient(ellipse 50% 45% at 10% 5%, rgb(var(--accent) / 0.16), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 95% 90%, rgb(var(--fresh) / 0.1), transparent 70%);
   }
 
   /* Diagonal hatch used for empty media placeholders. */
   .bg-hatch {
     background-image: repeating-linear-gradient(
       45deg,
-      rgb(255 255 255 / 6%) 0 1px,
+      rgb(255 255 255 / 8%) 0 1px,
       transparent 1px 10px
     );
   }

@@ -15,7 +15,7 @@
 
 ## Overview
 
-A responsive portfolio site covering professional experience, projects and skills. Editorial layout with a single amber accent, dark mode and restrained scroll animations.
+A responsive portfolio site covering professional experience, projects and skills. Playful "sticker sheet" light theme and a "bubblegum terminal" dark theme, with code-style navigation and buttons.
 
 ## Features
 
