@@ -76,6 +76,6 @@ There is no test suite. Before you consider a change done, run `npm run build` a
 
 ## Known gaps
 
-- Optional assets still missing: résumé, portrait, project media and logos. (`public/og.png` and `public/favicon.svg` exist.)
+- Optional assets still missing: résumé, project media and logos. (`public/og.png`, `public/favicon.svg` and `public/profile.jpg` exist.)
 - The achievement bullets in `work.ts` describe responsibilities rather than measurable outcomes. The file has a NOTE about this.
 - The main JS chunk is about 440 kB (140 kB gzipped). Most of that is React and Framer Motion, which every page uses.
