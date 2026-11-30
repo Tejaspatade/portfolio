@@ -43,6 +43,7 @@ There is no test suite. Before you consider a change done, run `npm run build` a
   - `public/profile.jpg`: About portrait
   - `public/projects/<id>.jpg` / `.mp4`: project poster, and a video that plays on hover (or when in view on touch devices)
   - `public/logos/<company-id>.svg`: company mark
+- **Résumé:** `public/resume.pdf` is generated from `resume/resume.html`, a single-column, ATS-friendly A4 page with real text and written-out links. After editing the HTML, regenerate the PDF with headless Edge (the command is in the file's header comment), confirm it is still one page, and keep its facts in step with `src/data/`.
 - **Links:** `isRealLink()` filters out `'#'` and `''`, so a placeholder URL never renders a dead button.
 - **Theme:** an inline script in `index.html` sets the `dark` class before first paint. `ThemeProvider` reads that class back instead of recomputing it, and stores the choice in `localStorage['theme']`. If you change one side, change the other. The context object and `useTheme` live in `context/theme.ts`, separate from the provider, because React Fast Refresh needs it that way.
 - **Contact** (`components/Contact.tsx`): EmailJS reads `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY`, set locally in `.env.local` (see `.env.example`) and in production in the Cloudflare Pages project settings. If any of them is unset, the form falls back to `mailto:`. It also has a honeypot field and client-side validation.
@@ -76,6 +77,6 @@ There is no test suite. Before you consider a change done, run `npm run build` a
 
 ## Known gaps
 
-- Optional assets still missing: résumé, project media and logos. (`public/og.png`, `public/favicon.svg` and `public/profile.jpg` exist.)
+- Optional assets still missing: project media and logos. (`public/og.png`, `public/favicon.svg`, `public/profile.jpg` and `public/resume.pdf` exist.)
 - The achievement bullets in `work.ts` describe responsibilities rather than measurable outcomes. The file has a NOTE about this.
 - The main JS chunk is about 440 kB (140 kB gzipped). Most of that is React and Framer Motion, which every page uses.

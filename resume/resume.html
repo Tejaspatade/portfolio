@@ -1,0 +1,186 @@
+<!doctype html>
+<!--
+  Source for public/resume.pdf. Single column, real text, standard headings and
+  written-out URLs so applicant tracking systems parse it cleanly. Ligatures are
+  off because some parsers mangle "fi"/"fl" glyphs.
+
+  Regenerate (Windows, headless Edge):
+    msedge --headless=new --no-pdf-header-footer --print-to-pdf=public/resume.pdf resume/resume.html
+
+  Same rule as the site: never name clients.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Tejas Patade — Résumé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=block" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 10mm 14mm 9mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --ink: #1b1f3b; --muted: #4a5070; --accent: #c83126; --rule: #c4d3ec; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+    font-size: 9.4pt; line-height: 1.3; color: var(--ink);
+    font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header { padding-bottom: 7pt; border-bottom: 2.2pt solid var(--ink); }
+  h1 {
+    font-family: 'Bricolage Grotesque', 'DM Sans', Arial, sans-serif;
+    font-weight: 800; font-size: 26pt; letter-spacing: -0.02em; line-height: 1;
+  }
+  h1 .dot { color: var(--accent); }
+  .title { margin-top: 3pt; font-size: 11.5pt; font-weight: 500; color: var(--accent); }
+  .contact { margin-top: 5pt; font-size: 9pt; color: var(--muted); }
+  .contact span + span::before { content: ' | '; color: var(--rule); }
+
+  section { margin-top: 8.5pt; }
+  h2 {
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 10pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding-bottom: 2pt; margin-bottom: 4pt; border-bottom: 0.8pt solid var(--rule);
+  }
+  h2::first-letter { color: var(--accent); }
+
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .role { font-size: 10.5pt; font-weight: 700; }
+  .meta { font-size: 9pt; color: var(--muted); white-space: nowrap; }
+  .sub { color: var(--muted); }
+
+  .engagement { margin-top: 5pt; }
+  .engagement h3 { font-size: 9.8pt; font-weight: 700; }
+  .engagement h3 .kind { font-weight: 400; color: var(--muted); }
+
+  ul { margin-top: 2.5pt; padding-left: 12pt; }
+  li { margin-top: 1.2pt; }
+  li::marker { color: var(--accent); }
+
+  .skills p { margin-top: 2pt; }
+  .skills b { font-weight: 700; }
+
+  .edu + .edu { margin-top: 4pt; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Tejas Patade<span class="dot">.</span></h1>
+    <p class="title">Software Engineer — Frontend, Backend &amp; Applied AI</p>
+    <p class="contact">
+      <span>Hyderabad, India</span>
+      <span><a href="mailto:tjspatade@gmail.com">tjspatade@gmail.com</a></span>
+      <span><a href="https://tejaspatade.in">tejaspatade.in</a></span>
+      <span><a href="https://www.linkedin.com/in/tejpatade">linkedin.com/in/tejpatade</a></span>
+      <span><a href="https://github.com/Tejaspatade">github.com/Tejaspatade</a></span>
+    </p>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>
+      Software engineer at Byteridge delivering production enterprise and fintech applications for
+      four enterprise clients since August 2024. Frontend-focused (Angular, React, Stencil.js,
+      TypeScript), with backend work in Java, .NET/C# and Python FastAPI, C++ desktop development,
+      and hands-on applied-AI experience building RAG pipelines and embedding workflows.
+    </p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="row">
+      <p class="role">Software Engineer (SDE-1) — Byteridge</p>
+      <p class="meta">Aug 2024 – Present · Hyderabad, India</p>
+    </div>
+
+    <div class="engagement">
+      <div class="row">
+        <h3>Construction ERP <span class="kind">· construction software vendor (desktop &amp; web)</span></h3>
+        <p class="meta">May 2026 – Present</p>
+      </div>
+      <ul>
+        <li>Develop and maintain features in a large C++ desktop application for construction accounting and project management.</li>
+        <li>Build the companion web admin portal and integrate an AI assistant into it.</li>
+        <li>Built framework-agnostic UI components with Stencil.js and React, integrated with .NET backend services.</li>
+      </ul>
+    </div>
+
+    <div class="engagement">
+      <h3>Enterprise Payroll &amp; HR Platform <span class="kind">· global HR and payroll provider</span></h3>
+      <ul>
+        <li>Built reusable Angular UI components used across the platform and developed .NET/C# backend services for enterprise workflows under compliance constraints.</li>
+        <li>Recognised by the engineering lead for ownership after diagnosing why the project would not build on native Windows and getting it building under WSL.</li>
+      </ul>
+    </div>
+
+    <div class="engagement">
+      <h3>Banking Application <span class="kind">· major Indian private bank</span></h3>
+      <ul>
+        <li>Built performance-sensitive React and TypeScript interfaces for secure account operations and integrated Java REST services, within an agile cross-functional team.</li>
+      </ul>
+    </div>
+
+    <div class="engagement">
+      <h3>Financial Services Platform <span class="kind">· US financial services firm</span></h3>
+      <ul>
+        <li>Developed Angular features and contributed to Python FastAPI services for internal workflows and data processing pipelines; presented work directly in client demos.</li>
+      </ul>
+    </div>
+
+    <div class="engagement">
+      <h3>AI Document Intelligence <span class="kind">· internal proof of concept</span></h3>
+      <ul>
+        <li>Implemented a retrieval-augmented generation (RAG) pipeline over enterprise documents with embeddings and vectorisation, served through FastAPI, and analysed output quality with Pandas.</li>
+      </ul>
+    </div>
+
+    <div class="engagement">
+      <h3>Across engagements</h3>
+      <ul>
+        <li>Worked with senior engineers, QA and stakeholders through agile delivery cycles from grooming to release; ran client demos, technical walkthroughs and debugging sessions.</li>
+        <li>Performed code reviews for teammates on an additional client engagement.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="skills">
+    <h2>Skills</h2>
+    <p><b>Languages:</b> TypeScript, JavaScript, Java, C#, C++, Python, SQL</p>
+    <p><b>Frontend:</b> Angular, React, Stencil.js, Tailwind CSS, HTML, CSS</p>
+    <p><b>Backend:</b> .NET, FastAPI, REST APIs</p>
+    <p><b>Applied AI &amp; Data:</b> Generative AI, RAG pipelines, embeddings, vector search, Pandas</p>
+    <p><b>Tools &amp; Practices:</b> Git, Docker, WSL, Agile/Scrum, code review</p>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="row">
+      <h3 class="role" style="font-size:9.8pt">Personal Portfolio — tejaspatade.in</h3>
+      <p class="meta">2026</p>
+    </div>
+    <ul>
+      <li>Designed and built a React 19 and TypeScript site with Tailwind CSS, a themeable design-token system, routed detail pages and a serverless contact form; deployed on Cloudflare Pages with CI on GitHub Actions.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="row">
+        <p class="role" style="font-size:9.8pt">B.E., Artificial Intelligence &amp; Data Science</p>
+        <p class="meta">2020 – 2024</p>
+      </div>
+      <p class="sub">D. Y. Patil College of Engineering · Machine learning, neural networks, NLP, data science, statistics</p>
+    </div>
+    <div class="edu">
+      <div class="row">
+        <p class="role" style="font-size:9.8pt">Diploma, Information Technology</p>
+        <p class="meta">2017 – 2020</p>
+      </div>
+      <p class="sub">Government Polytechnic Mumbai · OOP, database systems, computer networks, algorithms</p>
+    </div>
+  </section>
+</body>
+</html>
