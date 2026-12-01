@@ -19,7 +19,7 @@ export const education: Education[] = [
     id: 'diploma-it',
     school: 'Government Polytechnic Mumbai',
     degree: 'Diploma, Information Technology',
-    period: '2017 — 2020',
+    period: '2018 — 2021',
     summary:
       'Core computer science foundations: object-oriented programming, database systems, computer networks and algorithms, taught across C, C++, C#, Java, .NET, Python and SQL.',
     focus: ['OOP', 'DBMS', 'Computer Networks', 'Algorithms'],

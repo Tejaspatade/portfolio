@@ -208,26 +208,18 @@
 
   /* ── Per-theme personality, done in CSS so markup stays single ── */
 
-  /* Hero greeting: a handwritten note in light, a shell prompt in dark. */
-  .greeting {
-    @apply inline-block -rotate-2 font-hand text-[1.7rem] leading-none text-accent-ink;
+  /* Hero greeting word ("hi," / "namaste,"): handwritten in light, a shell
+     prompt in dark. It sits on its own line above the name. */
+  .hero-greet {
+    @apply inline-block -rotate-3 whitespace-nowrap font-hand text-[0.85em] font-bold leading-none tracking-normal text-accent-ink;
   }
 
-  .greeting::after {
-    content: '!';
+  .dark .hero-greet {
+    @apply rotate-0 font-mono text-[0.5em] font-medium tracking-tight text-fresh;
   }
 
-  .dark .greeting {
-    @apply rotate-0 font-mono text-lg text-fresh;
-  }
-
-  .dark .greeting::before {
+  .dark .hero-greet::before {
     content: '> ';
-  }
-
-  .dark .greeting::after {
-    content: '▍';
-    @apply ml-0.5 animate-blink;
   }
 
   /* Name: a scribbled underline in light, candy gradient text in dark. */
@@ -361,7 +353,7 @@
 .retro h3,
 .retro h4,
 .retro .font-display,
-.retro .greeting,
+.retro .hero-greet,
 .retro .sticker,
 .retro .btn {
   font-family: 'Press Start 2P', ui-monospace, monospace !important;
@@ -383,8 +375,8 @@
   font-size: 0.8rem !important;
 }
 
-.retro .greeting {
-  font-size: 0.9rem !important;
+.retro .hero-greet {
+  font-size: 0.45em !important;
   transform: none;
 }
 

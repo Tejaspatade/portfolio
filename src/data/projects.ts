@@ -24,7 +24,7 @@ export const projects: Project[] = [
     id: 'construction-erp',
     title: 'Construction ERP, Desktop & Web',
     description:
-      'A WebSocket channel that gets critical data from a 100k+ line C++ desktop app to the web in seconds instead of every 10 minutes.',
+      'A WebSocket channel that syncs ~20 business-critical resources from a 30+ year-old C++ desktop app to the web in seconds instead of every 10 minutes.',
     tech: ['C++', 'WebSockets', 'React', 'TypeScript'],
     context: 'Client work · Construction software vendor',
     size: 'large',
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     title: 'Corporate Loan Decisioning',
     description:
       'Loan policy configuration, dealer application status, and enhancement and renewal modules for a bank’s corporate lending system, used daily by its staff.',
-    tech: ['Angular', 'TypeScript', 'Java', 'REST APIs'],
+    tech: ['Angular', 'TypeScript', 'REST APIs'],
     context: 'Client work · Major Indian private bank',
     size: 'tall',
     tone: 'ink',
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     id: 'financial-services-platform',
     title: 'Financial Services Platform',
     description:
-      'Redis caching that made key endpoints 2–3× faster, a bulk debtor import that replaced manual entry, and 20+ regression fixes.',
+      'Removed duplicate backend calls from large React components, Redis caching that made a key endpoint 2–3× faster, a bulk debtor import and 20+ regression fixes.',
     tech: ['React', '.NET', 'C#', 'Redis'],
     context: 'Client work · US financial services firm',
     size: 'wide',

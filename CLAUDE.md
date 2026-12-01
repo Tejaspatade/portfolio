@@ -17,14 +17,14 @@ There is no test suite. Before you consider a change done, run `npm run build` a
 ## Architecture
 
 - **Content lives in data, not components.** Everything the site says is in `src/data/`:
-  - `site.ts`: identity, hero intro, hero stats, social links, `navLinks`
-  - `work.ts`: roles. Each `id` is the `/experience/:id` route param.
+  - `site.ts`: identity, hero intro, hero stats, About's tech list and personal line, social links, `navLinks`
+  - `work.ts`: roles. Each `id` is the `/experience/:id` route param. Each role's `projects` are its client engagements: they become the Experience tabs (`tab`, `client`, optional `period`).
   - `projects.ts`: the bento cards
-  - `skills.ts`, `education.ts`
+  - `education.ts`
 
   To change copy, edit these files and leave components alone. Types are in `src/types/` and re-exported from `src/types/index.ts`.
 - **Routes** (`src/App.tsx`):
-  - `/` renders `Home`, the sections in this order: Hero, Experience, Projects, Skills, About, Contact.
+  - `/` renders `Home`, the sections in this order: Hero, About, Experience, Projects, Contact. The structure follows gazijarin.com: intro, about with tech list, photo and personal line, engagements as tabs, projects, contact. Navbar socials and a side rail (`SideRail.tsx`, 1440px and up) complete it.
   - `/experience/:id` renders `src/pages/ExperienceDetail.tsx`.
 
   - Any other path renders `src/pages/NotFound.tsx`, a "GAME OVER" page with a playable Snake game (`components/Snake.tsx`). Unknown `/experience/:id` values render it too.
@@ -63,7 +63,7 @@ There is no test suite. Before you consider a change done, run `npm run build` a
 - **Sticker primitives:** `border-sticker` (2px ink in light, 1.5px plum in dark) and `shadow-sticker-sm` / `shadow-sticker` / `shadow-sticker-lg` (hard offset). Component classes in `index.css` include `card`, `card-hover`, `panel`, `btn-primary`, `btn-outline`, `btn-pop`, `icon-btn`, `sticker`, `index-chip`, `tag`, `tag-accent` and `mono-label`.
 - **Code-style UI in both themes.** Nav links are `~/path`, section labels are `~/label` (from `Section.tsx`), and buttons read as commands (`./see-work`, `cd ~`, `./send-message`). Every code-style label carries a plain-English `aria-label` or `sr-only` text for screen readers.
 - **Per-theme personality is CSS-only:**
-  - `.greeting`: handwritten in light, `> prompt▍` in dark.
+  - `.hero-greet`: the rotating "hi," / "namaste," line of the hero heading. Handwritten in light, `> prompt` in dark.
   - `.name-mark`: scribbled underline in light, gradient text in dark.
 
   Keep a single markup structure and let `.dark` restyle it.

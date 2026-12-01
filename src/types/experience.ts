@@ -1,4 +1,9 @@
 export interface ExperienceProject {
+  /** Short label for the engagement tab on the home page. */
+  tab: string
+  /** Anonymised client, e.g. "Major Indian private bank". Never a real name. */
+  client: string
+  period?: string
   name: string
   description: string
   tech: string[]

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { FiArrowDown, FiArrowUpRight, FiDownload } from 'react-icons/fi'
+import { FiArrowDown, FiDownload, FiMail } from 'react-icons/fi'
 import { ASSETS, useAsset } from '../lib/assets'
 import { site } from '../data/site'
 import { work } from '../data/work'
@@ -23,11 +23,24 @@ const spec = [
 const scrollTo = (id: SectionId) =>
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
+/** Lowercase on purpose: "hi, tejas here." reads like a chat message. */
+const firstName = site.name.split(' ')[0].toLowerCase()
+
 export default function Hero() {
   const [index, setIndex] = useState(0)
+  const [typed, setTyped] = useState(0)
   const reduceMotion = useReducedMotion()
   const hasResume = useAsset(ASSETS.resume) === 'present'
   const currentRole = work[0]
+
+  // Types the name out once, letter by letter. Reduced motion shows it whole.
+  useEffect(() => {
+    if (reduceMotion || typed >= firstName.length) return
+    const timer = setTimeout(() => setTyped((n) => n + 1), typed === 0 ? 450 : 110)
+    return () => clearTimeout(timer)
+  }, [typed, reduceMotion])
+
+  const shownName = reduceMotion ? firstName : firstName.slice(0, typed)
 
   useEffect(() => {
     if (reduceMotion) return
@@ -68,26 +81,30 @@ export default function Hero() {
             </motion.div>
 
             <motion.div {...rise(0.06)} className="mt-8">
-              <div className="relative h-9">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={greetings[index].lang}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
-                    className="greeting absolute left-0 top-0"
-                    lang={greetings[index].lang}
-                  >
-                    {greetings[index].text}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-
-              <h1 className="mt-3 font-display text-[clamp(3rem,9vw,5.75rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
-                I&apos;m{' '}
+              {/* "hi, / tejas here." — the greeting word rotates languages on
+                  its own line so the name line never reflows. */}
+              <h1
+                className="font-display text-[clamp(3rem,9vw,5.75rem)] font-extrabold leading-[0.95] tracking-[-0.04em]"
+                aria-label={`hi, ${site.name.split(' ')[0]} here.`}
+              >
+                <span className="relative block h-[1.1em]" aria-hidden="true">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={greetings[index].lang}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.25 }}
+                      className="hero-greet absolute bottom-0 left-0"
+                      lang={greetings[index].lang}
+                    >
+                      {greetings[index].text},
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+                <span className="block" aria-hidden="true">
                 <span className="name-mark">
-                  {site.name.split(' ')[0]}
+                  {shownName}
                   <svg
                     className="scribble"
                     viewBox="0 0 200 18"
@@ -103,8 +120,12 @@ export default function Hero() {
                       pathLength={1}
                     />
                   </svg>
+                </span>{' '}
+                here<span className="text-accent">.</span>
+                <span className="ml-1 inline-block w-[0.08em] animate-blink bg-accent align-baseline">
+                  &nbsp;
                 </span>
-                <span className="text-accent">.</span>
+                </span>
               </h1>
             </motion.div>
 
@@ -116,14 +137,10 @@ export default function Hero() {
             </motion.p>
 
             <motion.div {...rise(0.18)} className="mt-10 flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => scrollTo('projects')}
-                className="btn-primary"
-                aria-label="View selected work"
-              >
-                ./see-work
-                <FiArrowUpRight className="h-4 w-4" />
-              </button>
+              <a href={`mailto:${site.email}`} className="btn-primary" aria-label="Email me">
+                <FiMail className="h-4 w-4" />
+                ./say-hi
+              </a>
 
               {hasResume && (
                 <a
@@ -138,20 +155,6 @@ export default function Hero() {
                 </a>
               )}
 
-              <div className="ml-1 flex items-center gap-2">
-                {site.socials.map(({ label, href, icon: Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="icon-btn h-11 w-11"
-                    aria-label={label}
-                  >
-                    <Icon size={17} />
-                  </a>
-                ))}
-              </div>
             </motion.div>
           </div>
 
@@ -216,9 +219,9 @@ export default function Hero() {
       </div>
 
       <button
-        onClick={() => scrollTo('experience')}
+        onClick={() => scrollTo('about')}
         className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 font-mono text-[11px] text-faint transition-colors hover:text-accent-ink sm:flex"
-        aria-label="Scroll to work"
+        aria-label="Scroll to About"
       >
         scroll
         <FiArrowDown className="h-3 w-3 motion-safe:animate-bounce" />

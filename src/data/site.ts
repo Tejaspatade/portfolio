@@ -37,6 +37,20 @@ export const site = {
     { value: '03', label: 'Domains: fintech · HR · construction' },
   ] satisfies Stat[],
 
+  /** About section: the short tech list and the personal line, in Tejas's words. */
+  techHighlights: [
+    'React',
+    'Angular',
+    'TypeScript',
+    '.NET / C#',
+    'C++',
+    'Python / FastAPI',
+    'Java',
+    'Redis',
+  ],
+  personalLine:
+    'I grew up with a playlist on repeat and a controller in my hands, and not much has changed. If I’m not debugging, I’m probably one more game in or one more song deep.',
+
   socials: [
     { label: 'GitHub', href: 'https://github.com/Tejaspatade', icon: FiGithub },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tejpatade', icon: FiLinkedin },
@@ -46,10 +60,9 @@ export const site = {
 
 export const navLinks: NavLink[] = [
   { label: 'Home', href: 'home' },
-  { label: 'Work', href: 'experience' },
-  { label: 'Projects', href: 'projects' },
-  { label: 'Stack', href: 'skills' },
   { label: 'About', href: 'about' },
+  { label: 'Experience', href: 'experience' },
+  { label: 'Projects', href: 'projects' },
   { label: 'Contact', href: 'contact' },
 ]
 

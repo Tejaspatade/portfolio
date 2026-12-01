@@ -214,8 +214,8 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      index="02"
-      label="Selected work"
+      index="03"
+      label="Projects"
       title="Things I've built"
       intro="Platform work from client engagements, plus internal proof-of-concepts in applied AI."
       muted

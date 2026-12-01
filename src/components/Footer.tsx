@@ -10,7 +10,7 @@ export default function Footer() {
         <div>
           <p className="font-display text-base font-bold tracking-tight">{site.name}</p>
           <p className="mt-1.5 font-mono text-xs text-muted">
-            © {year} · built with react, typescript &amp; tailwind
+            built and designed by {site.name} · © {year}
           </p>
           <p className="mt-1 font-mono text-[10px] tracking-widest text-faint" title="Try it">
             psst · ↑↑↓↓←→←→BA

@@ -108,7 +108,7 @@ export default function Contact() {
   return (
     <Section
       id="contact"
-      index="05"
+      index="04"
       label="Contact"
       title="Let's talk"
       intro="I'm actively looking for my next engineering role. Get in touch about a position, applied-AI work, or anything you're building that needs another pair of hands."

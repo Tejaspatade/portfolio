@@ -7,7 +7,7 @@ import {
   useSpring,
 } from 'framer-motion'
 import { HiMenuAlt4, HiX } from 'react-icons/hi'
-import { FiSun, FiMoon, FiArrowUpRight, FiDownload } from 'react-icons/fi'
+import { FiSun, FiMoon, FiArrowUpRight, FiDownload, FiMail } from 'react-icons/fi'
 import { useTheme } from '../context/theme'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { ASSETS, useAsset } from '../lib/assets'
@@ -132,6 +132,29 @@ export default function Navbar() {
 
           {/* Actions */}
           <div className="flex items-center gap-2.5">
+            {/* Socials live up here (as on most engineer portfolios), wide screens only */}
+            <div className="hidden items-center gap-1 lg:flex">
+              <a
+                href={`mailto:${site.email}`}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-pop hover:text-pop-on"
+                aria-label="Email"
+              >
+                <FiMail size={16} />
+              </a>
+              {site.socials.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-pop hover:text-pop-on"
+                  aria-label={label}
+                >
+                  <Icon size={16} />
+                </a>
+              ))}
+            </div>
+
             {hasResume && (
               <a
                 href={ASSETS.resume}
