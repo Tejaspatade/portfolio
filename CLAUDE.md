@@ -27,7 +27,9 @@ There is no test suite. Before you consider a change done, run `npm run build` a
   - `/` renders `Home`, the sections in this order: Hero, Experience, Projects, Skills, About, Contact.
   - `/experience/:id` renders `src/pages/ExperienceDetail.tsx`.
 
-  The app uses `BrowserRouter`, and `/experience/:id` is code-split with `React.lazy`.
+  - Any other path renders `src/pages/NotFound.tsx`, a "GAME OVER" page with a playable Snake game (`components/Snake.tsx`). Unknown `/experience/:id` values render it too.
+
+  The app uses `BrowserRouter`, and both routed pages are code-split with `React.lazy`.
 - **Domain:** `https://tejaspatade.in`. The canonical, `og:url`, `og:image` and `twitter:image` tags in `index.html` hardcode it, because link-preview scrapers need absolute URLs.
 - **Deployment:** the site is hosted on Cloudflare Pages, which builds with `npm run build` and publishes `dist`.
   - Deep links work with no config: Pages serves `index.html` for unknown paths whenever the build output has no `404.html`. Don't add a `404.html`, because that would break `/experience/:id`. `lib/assets.ts` already reads that `text/html` response as a missing file.
@@ -65,7 +67,10 @@ There is no test suite. Before you consider a change done, run `npm run build` a
   - `.name-mark`: scribbled underline in light, gradient text in dark.
 
   Keep a single markup structure and let `.dark` restyle it.
-- **Fonts:** `font-display` (Bricolage Grotesque) for headings, `font-sans` (DM Sans) for prose, `font-mono` (JetBrains Mono) for every code-style surface, `font-hand` (Caveat) for scribbles. They load from Google Fonts in `index.html`.
+- **Game layer:**
+  - The Experience section ends with `CareerMap.tsx`, which shows education and roles as levels (cleared / now playing) plus a locked "next level" that links to Contact. It is built from `education.ts` and `work.ts`, so it updates itself.
+  - `EasterEggs.tsx` listens for the Konami code (↑↑↓↓←→←→BA) or five quick taps on the navbar logo (`RETRO_TAP_EVENT` in `lib/retro.ts`), and toggles a `retro` class on `<html>`. The 8-bit styles are at the end of `index.css`. The mode is deliberately not persisted.
+- **Fonts:** `font-display` (Bricolage Grotesque) for headings, `font-sans` (DM Sans) for prose, `font-mono` (JetBrains Mono) for every code-style surface, `font-hand` (Caveat) for scribbles, and Press Start 2P only in 8-bit mode. They load from Google Fonts in `index.html`.
 - **Width:** `max-w-page`.
 - **Motion:** use Framer Motion with `useReducedMotion()`, and set `initial` to `false` when the user prefers reduced motion. The easing used throughout is `[0.22, 1, 0.36, 1]` (Tailwind: `ease-smooth`).
 - **Layout:** sections are left-aligned on purpose. Avoid centred badge/title/subtitle stacks.

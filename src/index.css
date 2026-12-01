@@ -349,3 +349,71 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   8-bit mode — toggled by the Konami code (components/EasterEggs.tsx).
+   Lives outside the layers so it beats every utility; !important is
+   needed because the type sizes are set inline by Tailwind classes.
+   ───────────────────────────────────────────────────────────── */
+
+.retro h1,
+.retro h2,
+.retro h3,
+.retro h4,
+.retro .font-display,
+.retro .greeting,
+.retro .sticker,
+.retro .btn {
+  font-family: 'Press Start 2P', ui-monospace, monospace !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.4 !important;
+}
+
+.retro h1 {
+  font-size: clamp(1.8rem, 5.5vw, 3.4rem) !important;
+}
+
+.retro h2 {
+  font-size: clamp(1.1rem, 3vw, 1.9rem) !important;
+}
+
+.retro h3,
+.retro h4 {
+  font-size: 0.8rem !important;
+}
+
+.retro .greeting {
+  font-size: 0.9rem !important;
+  transform: none;
+}
+
+.retro .sticker,
+.retro .btn {
+  font-size: 0.62rem !important;
+}
+
+.retro *,
+.retro *::before,
+.retro *::after {
+  border-radius: 0 !important;
+}
+
+.retro body {
+  image-rendering: pixelated;
+}
+
+/* CRT scanlines over everything; never intercepts clicks. */
+.retro body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.07) 0 1px, transparent 1px 3px);
+}
+
+/* The hand-drawn underline doesn't survive pixel type. */
+.retro .name-mark .scribble {
+  display: none;
+}

@@ -14,6 +14,7 @@ import {
 import type { IconType } from 'react-icons'
 import { ASSETS, useAsset } from '../lib/assets'
 import { work } from '../data/work'
+import NotFound from './NotFound'
 
 interface PageSection {
   id: string
@@ -82,25 +83,7 @@ export default function ExperienceDetail() {
     })
   }
 
-  if (!experience) {
-    return (
-      <div className="flex min-h-screen items-center justify-center px-6">
-        <div className="text-center">
-          <span className="sticker -rotate-3 bg-pop text-pop-on">404</span>
-          <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight">
-            No such role
-          </h1>
-          <p className="mt-3 font-mono text-sm text-muted">
-            cat: {id}: no such file or directory
-          </p>
-          <Link to="/" className="btn-outline mt-8" aria-label="Back to portfolio">
-            <FiArrowLeft className="h-4 w-4" />
-            cd ~
-          </Link>
-        </div>
-      </div>
-    )
-  }
+  if (!experience) return <NotFound />
 
   const fade = (delay = 0) => ({
     initial: reduceMotion ? false : { opacity: 0, y: 24 },

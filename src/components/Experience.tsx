@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { FiArrowUpRight, FiMapPin } from 'react-icons/fi'
 import Section from './Section'
+import CareerMap from './CareerMap'
 import { ASSETS, useAsset } from '../lib/assets'
 import { work } from '../data/work'
-import { education } from '../data/education'
 import type { Experience as ExperienceType } from '../types'
 
 /** Company mark from public/logos/<id>.svg, falling back to a monogram tile. */
@@ -123,8 +123,6 @@ function RoleCard({ experience, index }: { experience: ExperienceType; index: nu
 }
 
 export default function Experience() {
-  const reduceMotion = useReducedMotion()
-
   return (
     <Section
       id="experience"
@@ -139,42 +137,7 @@ export default function Experience() {
         ))}
       </div>
 
-      {/* Education — compact, deliberately lighter than a role */}
-      <div className="mt-20">
-        <div className="mb-8 flex items-center gap-4">
-          <span className="mono-label">Education</span>
-          <span className="rule flex-1" />
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {education.map((item, index) => (
-            <motion.article
-              key={item.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="panel p-6"
-            >
-              <span className="mono-label">{item.period}</span>
-              <h4 className="mt-3 font-display text-lg font-bold tracking-tight">
-                {item.degree}
-              </h4>
-              <p className="mt-1 font-mono text-xs text-accent-ink">{item.school}</p>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                {item.summary}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-1.5">
-                {item.focus.map((focus) => (
-                  <span key={focus} className="tag">
-                    {focus}
-                  </span>
-                ))}
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </div>
+      <CareerMap />
     </Section>
   )
 }

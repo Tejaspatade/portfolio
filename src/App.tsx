@@ -8,9 +8,11 @@ import Skills from './components/Skills'
 import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import EasterEggs from './components/EasterEggs'
 
 // Split out so the home page does not pay for a route most visitors never open.
 const ExperienceDetail = lazy(() => import('./pages/ExperienceDetail'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 /**
  * Section order leads with proof: role and clients first, then work samples,
@@ -37,17 +39,28 @@ function Home() {
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route
-        path="/experience/:id"
-        element={
-          <Suspense fallback={null}>
-            <ExperienceDetail />
-          </Suspense>
-        }
-      />
-    </Routes>
+    <>
+      <EasterEggs />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route
+          path="/experience/:id"
+          element={
+            <Suspense fallback={null}>
+              <ExperienceDetail />
+            </Suspense>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <Suspense fallback={null}>
+              <NotFound />
+            </Suspense>
+          }
+        />
+      </Routes>
+    </>
   )
 }
 

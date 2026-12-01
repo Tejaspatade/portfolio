@@ -13,6 +13,7 @@ import { useActiveSection } from '../hooks/useActiveSection'
 import { ASSETS, useAsset } from '../lib/assets'
 import { navLinks, sectionIds, site } from '../data/site'
 import type { NavLink, SectionId } from '../types'
+import { RETRO_TAP_EVENT } from '../lib/retro'
 
 /** Nav labels render as shell paths: Work → "~/work". */
 const toPath = (link: NavLink) =>
@@ -86,7 +87,10 @@ export default function Navbar() {
         <nav className="container-page flex h-[4.5rem] items-center justify-between">
           {/* Brand */}
           <button
-            onClick={() => scrollTo('home')}
+            onClick={() => {
+              scrollTo('home')
+              window.dispatchEvent(new Event(RETRO_TAP_EVENT))
+            }}
             className="group flex items-center gap-3"
             aria-label={`${site.name} — back to top`}
           >
