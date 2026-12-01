@@ -13,6 +13,7 @@ import {
   SiPandas,
   SiDocker,
   SiGit,
+  SiRedis,
 } from 'react-icons/si'
 import type { SkillGroup } from '../types'
 
@@ -27,8 +28,8 @@ export const skillGroups: SkillGroup[] = [
     category: 'Frontend',
     note: 'Where most of my delivery time goes — component systems that other teams consume.',
     skills: [
-      { name: 'Angular', icon: SiAngular },
       { name: 'React', icon: SiReact },
+      { name: 'Angular', icon: SiAngular },
       { name: 'TypeScript', icon: SiTypescript },
       { name: 'Stencil.js', icon: SiStencil },
     ],
@@ -36,14 +37,15 @@ export const skillGroups: SkillGroup[] = [
   {
     index: '02',
     category: 'Backend & Languages',
-    note: 'Service work and enterprise integrations across three runtimes.',
+    note: 'Service work and REST integrations in .NET, Python and Java, plus C++ desktop development.',
     skills: [
-      { name: 'Java', icon: SiOpenjdk },
       { name: '.NET', icon: SiDotnet },
       { name: 'C#', icon: SiSharp },
+      { name: 'C++', icon: SiCplusplus },
       { name: 'Python', icon: SiPython },
       { name: 'FastAPI', icon: SiFastapi },
-      { name: 'C++', icon: SiCplusplus },
+      { name: 'Java', icon: SiOpenjdk },
+      { name: 'Redis', icon: SiRedis },
     ],
   },
   {

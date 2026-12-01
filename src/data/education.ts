@@ -10,9 +10,9 @@ export const education: Education[] = [
     id: 'be-ai-ds',
     school: 'D. Y. Patil College of Engineering',
     degree: 'B.E., Artificial Intelligence & Data Science',
-    period: '2020 — 2024',
+    period: '2021 — 2024',
     summary:
-      'Four years across AI, machine learning, neural networks, NLP, data science, pattern recognition and statistics — the theoretical grounding behind the applied-AI work I do now.',
+      'Three years across AI, machine learning, neural networks, NLP, data science, pattern recognition and statistics — the theoretical grounding behind the applied-AI work I do now.',
     focus: ['Machine Learning', 'Neural Networks', 'NLP', 'Data Science', 'Statistics'],
   },
   {

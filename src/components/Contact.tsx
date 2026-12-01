@@ -111,7 +111,7 @@ export default function Contact() {
       index="05"
       label="Contact"
       title="Let's talk"
-      intro="Open to conversations about engineering roles, applied-AI work, or anything you're building that needs another pair of hands."
+      intro="I'm actively looking for my next engineering role. Get in touch about a position, applied-AI work, or anything you're building that needs another pair of hands."
     >
       {/* Toast lives in a live region so it is announced, not just seen */}
       <div

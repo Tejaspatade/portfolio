@@ -11,7 +11,7 @@ const principles = [
   {
     index: '01',
     title: 'Cross-stack by necessity',
-    body: 'Agency work means the stack changes with the engagement. I have shipped in Angular, React, Stencil, Java, .NET, C++ and Python — and the useful skill turned out to be getting productive in an unfamiliar codebase quickly.',
+    body: 'Client services work means the stack changes with every engagement. I have shipped in React, Angular, Stencil, .NET, C++, Python and Java — and the useful skill turned out to be getting productive in an unfamiliar codebase quickly.',
   },
   {
     index: '02',

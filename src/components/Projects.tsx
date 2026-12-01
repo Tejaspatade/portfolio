@@ -217,7 +217,7 @@ export default function Projects() {
       index="02"
       label="Selected work"
       title="Things I've built"
-      intro="Platform work from client engagements, plus the internal proof-of-concepts where I get to pick the stack."
+      intro="Platform work from client engagements, plus internal proof-of-concepts in applied AI."
       muted
     >
       <div className="grid grid-cols-1 gap-5 md:auto-rows-[210px] md:grid-cols-4 md:gap-4">
