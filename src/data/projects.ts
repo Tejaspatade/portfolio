@@ -21,12 +21,12 @@ import type { Project } from '../types'
  */
 export const projects: Project[] = [
   {
-    id: 'hr-payroll-platform',
-    title: 'Enterprise Payroll & HR Platform',
+    id: 'construction-erp',
+    title: 'Construction ERP, Desktop & Web',
     description:
-      'Payroll and HR platform for a global payroll provider, built under strict compliance and review requirements.',
-    tech: ['Angular', 'Stencil.js', 'TypeScript', 'REST APIs'],
-    context: 'Client work · Global HR & payroll provider',
+      'A WebSocket channel that gets critical data from a 100k+ line C++ desktop app to the web in seconds instead of every 10 minutes.',
+    tech: ['C++', 'WebSockets', 'React', 'TypeScript'],
+    context: 'Client work · Construction software vendor',
     size: 'large',
     tone: 'accent',
   },
@@ -34,7 +34,7 @@ export const projects: Project[] = [
     id: 'banking-app',
     title: 'Corporate Loan Decisioning',
     description:
-      'The interface where a bank’s corporate loan applications are reviewed, accepted or rejected.',
+      'Loan policy configuration, dealer application status, and enhancement and renewal modules for a bank’s corporate lending system, used daily by its staff.',
     tech: ['Angular', 'TypeScript', 'Java', 'REST APIs'],
     context: 'Client work · Major Indian private bank',
     size: 'tall',
@@ -51,12 +51,12 @@ export const projects: Project[] = [
     tone: 'ink',
   },
   {
-    id: 'construction-erp',
-    title: 'Construction ERP, Desktop & Web',
+    id: 'hr-payroll-platform',
+    title: 'Enterprise Payroll & HR Platform',
     description:
-      'Data filtering and sync logic between a C++ desktop app and its web API, plus React UI and an AI assistant chatbot integration.',
-    tech: ['C++', 'React', 'TypeScript'],
-    context: 'Client work · Construction software vendor',
+      'Payroll and HR platform for a global payroll provider, built under strict compliance and review requirements.',
+    tech: ['Angular', 'Stencil.js', 'TypeScript', 'REST APIs'],
+    context: 'Client work · Global HR & payroll provider',
     size: 'small',
     tone: 'warm',
   },
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     id: 'financial-services-platform',
     title: 'Financial Services Platform',
     description:
-      'Workflow and debtor-data import modules, Redis caching and performance work on a React and .NET platform.',
+      'Redis caching that made key endpoints 2–3× faster, a bulk debtor import that replaced manual entry, and 20+ regression fixes.',
     tech: ['React', '.NET', 'C#', 'Redis'],
     context: 'Client work · US financial services firm',
     size: 'wide',
@@ -72,11 +72,11 @@ export const projects: Project[] = [
   },
   {
     id: 'data-insights',
-    title: 'Enterprise Data Insights Pipeline',
+    title: 'AI Report Insights',
     description:
-      'Processing pipeline deriving actionable insights from enterprise datasets via Pandas and FastAPI services.',
-    tech: ['Python', 'Pandas', 'FastAPI'],
-    context: 'Internal POC',
+      'LLM summaries and Pandas analysis on top of a financial platform’s reports, surfacing insights on debtors, their debts and engagements.',
+    tech: ['Python', 'FastAPI', 'LLM', 'Pandas'],
+    context: 'AI POC · US financial services firm',
     size: 'small',
     tone: 'warm',
   },

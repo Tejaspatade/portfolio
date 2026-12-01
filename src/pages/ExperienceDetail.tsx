@@ -334,12 +334,12 @@ export default function ExperienceDetail() {
                       {experience.clients.map((client) => (
                         <li
                           key={client.name}
-                          className="card flex items-center justify-between gap-4 rounded-xl p-5 shadow-sticker-sm"
+                          className="card rounded-xl p-5 shadow-sticker-sm"
                         >
+                          {/* Stacked, like the team cards: sector labels are
+                              long and would overflow a side-by-side row. */}
                           <p className="text-sm font-medium">{client.name}</p>
-                          <span className="mono-label shrink-0 text-right">
-                            {client.industry}
-                          </span>
+                          <p className="mono-label mt-1">{client.industry}</p>
                         </li>
                       ))}
                     </ul>
